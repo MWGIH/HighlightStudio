@@ -1,0 +1,61 @@
+# Highlight Studio
+
+Make a football highlights reel from a full match recording (for example from an XbotGo camera) on your own Windows PC, without editing anything by hand.
+
+Highlight Studio listens to the match for **cheers, groans and things people shout on the sideline** ("nice", "unlucky", "what a goal"...). It lists those moments so you can play each one, tick the ones you want and label them. Then it builds the reel.
+
+Everything runs locally. Nothing is uploaded.
+
+## Features
+
+- **Two ways of finding moments:** crowd-noise spikes, and spoken keywords detected by speech recognition ([faster-whisper](https://github.com/SYSTRAN/faster-whisper)) running on your PC.
+- **Wind filter:** gusts on the phone microphone are recognised by their low rumble and ignored. The rumble is also stripped out before listening for keywords.
+- **Built-in player:** click a moment to play its clip with sound. Click the timeline to jump. An orange mark shows where the moment happens.
+- **Your own keywords** go in `my_keywords.txt`. Add player names, chants or anything people shout. Turn off a built-in word with `-word`. Updates never touch this file.
+- **Review tools:** tick or untick moments, label them (labels appear on screen in the reel), nudge a moment 2 s earlier or later, or add moments it missed.
+- **Several files form one match:** add both halves in order, and MP4, MOV, MKV and WebM can be mixed.
+- **Output** as MP4 (GPU-encoded on NVIDIA cards when available) or WebM.
+- **Your list saves automatically** next to the video, so you can stop and carry on later.
+
+## Install (Windows)
+
+1. Click **Code → Download ZIP** above, and unzip it somewhere permanent (e.g. `Documents\Highlight Studio`).
+2. Double-click **`Setup.bat`**. It finds or installs Python 3.12 and FFmpeg (via `winget`), then installs speech recognition. That's about 1 GB including the NVIDIA GPU libraries.
+3. Double-click **`Highlight Studio.bat`** to start.
+
+If speech recognition ever goes missing, the app offers to install it for you.
+
+## Using it
+
+1. **Add files...**: pick the match recording(s), in order.
+2. **Find highlights.** The first run downloads the speech model once. A full match takes a few minutes.
+3. Go through the list: click a row to play it, click ☐ to tick or untick it, and double-click to add a label such as `Goal - Sam`.
+4. **Build highlights reel**: choose MP4 or WebM and where to save it.
+
+See [`README.txt`](README.txt) for the full guide and settings.
+
+## How detection works
+
+| Signal | How |
+| --- | --- |
+| Crowd noise | Loudness in the voice range (800–3800 Hz) every 0.5 s, compared with the surrounding minute. A rise above the sensitivity (default 8 dB) lasting over about 1 s counts. |
+| Wind | Loudness in the rumble range (40–250 Hz). A spike is ignored when the rumble jumps much more than the voices, or when the rumble is more than 8 dB louder than the voice range at that moment. |
+| Keywords | Word-level timestamps from Whisper (`small.en` "Accurate" or `base.en` "Fast"), matched against `default_keywords.txt` + `my_keywords.txt`. Stretched sounds match (`ahhhh` = `ah`). |
+
+Signals within 10 s of each other are merged into one moment. Each clip runs from *before* to *after* the moment (default 10 s / 6 s).
+
+**Limits:** moments where nobody makes a noise can't be detected, so add those by hand. A cheer drowned out by a big gust of wind at the same instant can't be recovered either.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `highlight_studio.py` | The app (Python + Tkinter) |
+| `default_keywords.txt` | Built-in keywords (replaced by updates) |
+| `my_keywords.txt` | Your keywords (created on first edit; not in the repo) |
+| `Setup.bat` | One-time installer |
+| `Highlight Studio.bat` | Launcher |
+
+## Requirements
+
+Windows 10/11, Python 3.11–3.13 with Tkinter, FFmpeg (with `ffplay`), and `faster-whisper`. An NVIDIA GPU is optional and is used for speech recognition and MP4 encoding when available.

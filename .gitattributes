@@ -1,0 +1,5 @@
+# Windows files must keep CRLF line endings or cmd.exe misreads them
+*.bat text eol=crlf
+*.txt text eol=crlf
+*.py  text eol=lf
+*.md  text eol=lf

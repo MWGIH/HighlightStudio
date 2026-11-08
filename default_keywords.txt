@@ -1,0 +1,41 @@
+# Highlight Studio BUILT-IN keywords
+# Don't edit this file - updates replace it. Put your own words in
+# my_keywords.txt instead (click "Edit keywords..." in the app).
+#
+# One word or phrase per line. Lines starting with # are ignored.
+# Capitals and punctuation don't matter, and stretched sounds match too
+# ("ahh", "ahhhh" and "ah" are treated the same).
+
+# Goals and shots
+goal
+what a goal
+get in
+great shot
+what a shot
+top bins
+so close
+off the post
+hit the bar
+
+# Encouragement
+nice
+nice one
+unlucky
+well done
+well played
+brilliant
+great ball
+great pass
+what a save
+great save
+good save
+great tackle
+
+# Big moments
+penalty
+free kick
+
+# Groans and gasps
+ahh
+ooh
+oh no
