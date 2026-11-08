@@ -62,7 +62,7 @@ SPEECH_MODELS = {"Fast": "base.en", "Accurate": "small.en"}
 
 DEFAULTS = {"before": 10, "after": 6, "sensitivity": 8, "use_crowd": True,
             "use_keywords": True, "model": "Accurate", "gpu": True, "labels": True,
-            "wind_filter": True,
+            "wind_filter": True, "reel_wind": "Reduce",
             "last_dir": os.path.expanduser("~")}
 
 
@@ -278,6 +278,19 @@ def rise(levels):
     return [median(levels[max(0, i - 1):min(n, i + 2)]) - baseline[i] for i in range(n)]
 
 
+# Wind reduction for the reel's sound. Wind on a phone mic is mostly low rumble:
+# cut the deepest rumble, squash the low band hard when a gust hits (so normal
+# low sounds like a ball being kicked survive), then lightly clean steady breeze.
+REEL_WIND_FILTERS = {
+    "Keep": None,
+    "Reduce": ("highpass=f=90,highpass=f=90,acrossover=split=250[wlo][whi];"
+               "[wlo]acompressor=threshold=0.02:ratio=8:attack=5:release=250[wlc];"
+               "[wlc][whi]amix=inputs=2:normalize=0,afftdn=nr=10:nf=-45:tn=1"),
+    "Strong": ("highpass=f=150,highpass=f=150,acrossover=split=400[wlo][whi];"
+               "[wlo]acompressor=threshold=0.01:ratio=20:attack=3:release=300[wlc];"
+               "[wlc][whi]amix=inputs=2:normalize=0,afftdn=nr=18:nf=-40:tn=1"),
+}
+
 WIND_MARGIN = 6.0   # rumble rising this many dB more than the voices = a wind gust
 WIND_TILT = 8.0     # rumble this many dB louder than the voice band = wind is what we hear
 
@@ -412,7 +425,8 @@ def gpu_encoder_works():
     return r.returncode == 0
 
 
-def build_reel(match, moments, before, after, out, gpu, labels, progress, status):
+def build_reel(match, moments, before, after, out, gpu, labels, progress, status,
+               wind_audio=None):
     spans = []
     for m in sorted(moments, key=lambda m: m["time"]):
         a, b = max(0.0, m["time"] - before), min(match.total, m["time"] + after)
@@ -462,7 +476,8 @@ def build_reel(match, moments, before, after, out, gpu, labels, progress, status
             clip = f"clip_{i:03}{ext}"
             run([need_tool("ffmpeg"), "-y", "-hide_banner", "-loglevel", "error",
                  "-ss", f"{local:.3f}", "-i", src, "-t", f"{d:.3f}", "-vf", vf,
-                 "-af", f"aresample=48000,afade=t=in:st=0:d={fade},"
+                 "-af", (f"{wind_audio}," if wind_audio else "") +
+                        f"aresample=48000,afade=t=in:st=0:d={fade},"
                         f"afade=t=out:st={d - fade:.3f}:d={fade}",
                  *venc, *aenc, "-ac", "2", clip], cwd=tmp)
             parts.append(clip)
@@ -483,8 +498,9 @@ class Player:
     """Plays a clip inside the window: pictures from FFmpeg, sound from ffplay (no window)."""
     W, H, FPS = 400, 225, 25
 
-    def __init__(self, parent, root, open_external):
+    def __init__(self, parent, root, open_external, audio_filter=lambda: None):
         self.root = root
+        self.audio_filter = audio_filter
         self.frame = ttk.Frame(parent)
         self.img = tk.PhotoImage(width=self.W, height=self.H)
         self.screen = tk.Canvas(self.frame, width=self.W, height=self.H, bg="black",
@@ -578,9 +594,11 @@ class Player:
                          daemon=True).start()
         ffplay = shutil.which("ffplay")
         if self.sound.get() and ffplay:
+            af = self.audio_filter()
             self.audio = subprocess.Popen(
                 [ffplay, "-nodisp", "-autoexit", "-loglevel", "quiet",
-                 "-ss", f"{c['start'] + offset:.3f}", "-t", f"{c['dur'] - offset:.3f}", c["src"]],
+                 "-ss", f"{c['start'] + offset:.3f}", "-t", f"{c['dur'] - offset:.3f}",
+                 *(["-af", af] if af else []), c["src"]],
                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                 creationflags=NO_WINDOW)
         self.playing = True
@@ -751,7 +769,8 @@ class App:
         f3.pack(fill="both", expand=True, **pad)
         body = ttk.Frame(f3)
         body.pack(fill="both", expand=True, padx=8, pady=(8, 4))
-        self.player = Player(body, self.root, self.preview)
+        self.player = Player(body, self.root, self.preview,
+                             lambda: REEL_WIND_FILTERS.get(self.reel_wind.get()))
         self.player.frame.pack(side="right", fill="y", padx=(10, 0))
         tv_frame = ttk.Frame(body)
         tv_frame.pack(side="left", fill="both", expand=True)
@@ -799,6 +818,13 @@ class App:
                                                                                 padx=(4, 12))
         self.labels = tk.BooleanVar(value=s["labels"])
         ttk.Checkbutton(row, text="Show labels on screen", variable=self.labels).pack(side="left")
+        ttk.Label(row, text="Wind noise:").pack(side="left", padx=(16, 4))
+        self.reel_wind = tk.StringVar(value=s["reel_wind"]
+                                      if s["reel_wind"] in REEL_WIND_FILTERS else "Reduce")
+        wind_box = ttk.Combobox(row, textvariable=self.reel_wind, values=list(REEL_WIND_FILTERS),
+                                width=8, state="readonly")
+        wind_box.pack(side="left")
+        wind_box.bind("<<ComboboxSelected>>", lambda e: self.player.on_sound())
         self.gpu = tk.BooleanVar(value=s["gpu"])
         ttk.Checkbutton(row, text="Use GPU", variable=self.gpu).pack(side="left", padx=12)
         self.build_btn = ttk.Button(row, text="Build highlights reel", command=self.build)
@@ -1169,12 +1195,13 @@ class App:
         self.save_settings()
         self.save_session()
         self.start(self.build_work, [dict(m) for m in chosen], self.before.get(),
-                   self.after.get(), out, self.gpu.get(), self.labels.get())
+                   self.after.get(), out, self.gpu.get(), self.labels.get(),
+                   REEL_WIND_FILTERS.get(self.reel_wind.get()))
 
-    def build_work(self, chosen, before, after, out, gpu, labels):
+    def build_work(self, chosen, before, after, out, gpu, labels, wind_audio=None):
         match = self.get_match()
         n, d = build_reel(match, chosen, before, after, out, gpu, labels,
-                          self.progress_cb, self.status_cb)
+                          self.progress_cb, self.status_cb, wind_audio)
         self.q.put(("built", out, n, d))
 
     # ------------------------------------------------------------------ messages
@@ -1281,7 +1308,8 @@ class App:
             pass
         s.update(sensitivity=round(self.sens.get(), 1), use_crowd=self.use_crowd.get(),
                  use_keywords=self.use_keywords.get(), model=self.model.get(),
-                 gpu=self.gpu.get(), labels=self.labels.get(), wind_filter=self.wind.get())
+                 gpu=self.gpu.get(), labels=self.labels.get(), wind_filter=self.wind.get(),
+                 reel_wind=self.reel_wind.get())
         try:
             with open(SETTINGS_FILE, "w", encoding="utf-8") as f:
                 json.dump(s, f, indent=1)

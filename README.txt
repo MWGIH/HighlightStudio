@@ -56,6 +56,11 @@ Ignore wind noise   On by default. Ignores gusts of wind on the microphone
                     keywords. The box at the bottom says how many it ignored.
 Speech model        Accurate (default) catches more words; Fast is quicker.
 Seconds before/after  How much of the build-up and celebration each clip keeps.
+Wind noise          How the reel's sound handles wind on the microphone:
+                    Keep = untouched, Reduce (default) = removes most of the
+                    rumble while voices sound the same, Strong = removes more
+                    but voices and cheers get slightly thinner. The player
+                    uses the same setting, so you hear what you'll get.
 Use GPU             Uses your NVIDIA card for speech and video. If it can't,
                     the app falls back to the CPU automatically.
 

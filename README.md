@@ -10,6 +10,7 @@ Everything runs locally. Nothing is uploaded.
 
 - **Two ways of finding moments:** crowd-noise spikes, and spoken keywords detected by speech recognition ([faster-whisper](https://github.com/SYSTRAN/faster-whisper)) running on your PC.
 - **Wind filter:** gusts on the phone microphone are recognised by their low rumble and ignored. The rumble is also stripped out before listening for keywords.
+- **Wind removed from the reel's sound:** choose *Reduce* (default) to cut wind rumble by about 17 dB with voices unchanged, *Strong* to cut about 25 dB, or *Keep*. The player previews with the same setting.
 - **Built-in player:** click a moment to play its clip with sound. Click the timeline to jump. An orange mark shows where the moment happens.
 - **Your own keywords** go in `my_keywords.txt`. Add player names, chants or anything people shout. Turn off a built-in word with `-word`. Updates never touch this file.
 - **Review tools:** tick or untick moments, label them (labels appear on screen in the reel), nudge a moment 2 s earlier or later, or add moments it missed.
@@ -43,6 +44,8 @@ See [`README.txt`](README.txt) for the full guide and settings.
 | Keywords | Word-level timestamps from Whisper (`small.en` "Accurate" or `base.en` "Fast"), matched against `default_keywords.txt` + `my_keywords.txt`. Stretched sounds match (`ahhhh` = `ah`). |
 
 Signals within 10 s of each other are merged into one moment. Each clip runs from *before* to *after* the moment (default 10 s / 6 s).
+
+**Reel sound:** *Reduce* removes the deepest rumble (high-pass at 90 Hz). It then squashes the low band (below 250 Hz) only when a gust hits, so normal low sounds like a ball being kicked survive, and lightly removes steady breeze. *Strong* does the same harder (150 Hz / 400 Hz).
 
 **Limits:** moments where nobody makes a noise can't be detected, so add those by hand. A cheer drowned out by a big gust of wind at the same instant can't be recovered either.
 
