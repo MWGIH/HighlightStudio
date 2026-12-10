@@ -50,10 +50,13 @@ my_keywords.txt with a minus in front, e.g.  -nice
 SETTINGS
 --------
 Moments: more/fewer  Changes the list instantly after a search - no need to
-                    search again. Towards "fewer", a cheer has to be louder
-                    AND last longer, and words like "nice" said on their own
-                    drop out first; words said during a cheer stay longest.
-                    Far right leaves only the biggest reactions (goals).
+                    search again. Every moment is judged against the rest of
+                    THAT match, so a quiet camera mic and a loud sideline both
+                    work: far left keeps everything, the middle about the top
+                    fifth, far right only the top 3% (the goals).
+                    Longer cheers and keywords heard during them rank higher.
+                    The list labels each one Big cheer (top 10% of the match),
+                    Cheer (top 35%) or Crowd noise.
 At most             Keep only the strongest 10, 15, 20... moments. Handy
                     when you want a reel of a set length.
                     Moments you removed stay removed and ones you added

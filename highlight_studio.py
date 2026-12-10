@@ -59,12 +59,12 @@ SPEECH_PACKAGES = ["faster-whisper", "nvidia-cublas-cu12", "nvidia-cudnn-cu12==9
 WINDOW = 0.5            # seconds per loudness reading
 GROUP_GAP = 10.0        # events closer than this become one moment
 FLOOR = 4.0             # crowd rises found during the search; the slider then picks from them
-SENS_MIN, SENS_MAX = 4, 30
-WORD_DB = 8.0           # what one keyword is worth on the Fewer/More slider
+SENS_MIN, SENS_MAX = 0, 100   # Fewer/More slider: 0 keeps everything, 100 only the very best
+KEEP_AT_MAX = 0.03      # share of a match's moments kept at the "fewer" end (top 3%)
 MAX_MOMENTS = ["No limit", "10", "15", "20", "25", "30", "40", "50"]
 SPEECH_MODELS = {"Fast": "base.en", "Accurate": "small.en"}
 
-DEFAULTS = {"before": 10, "after": 6, "sensitivity": 8, "use_crowd": True,
+DEFAULTS = {"before": 10, "after": 6, "strictness": 40, "use_crowd": True,
             "use_keywords": True, "model": "Accurate", "gpu": True, "labels": True,
             "wind_filter": True, "reel_wind": "Reduce", "max_moments": "No limit",
             "last_dir": os.path.expanduser("~")}
@@ -355,6 +355,8 @@ def keyword_events(wav, phrases, model_name, use_gpu, total, progress, status):
         model = WhisperModel(model_name, device=device, compute_type=compute)
         segments, _ = model.transcribe(
             audio, language="en", word_timestamps=True, vad_filter=True,
+            # looser than the default 0.5: shouts over cheering were being thrown away
+            vad_parameters={"threshold": 0.2},
             condition_on_previous_text=False)
         status(f"Listening for keywords ({'GPU' if device == 'cuda' else 'CPU'}) ...")
         words = []
@@ -420,20 +422,35 @@ def moment_score(crowd, dur, words):
     return crowd + 1.5 * min(dur, 6) + 4 * words
 
 
+def rank_moments(candidates):
+    """Judge every moment against the rest of THIS match, so quiet camera audio and loud
+    sidelines both work: rank 1.0 = the strongest moment, 0.0 = the weakest. The list then
+    says Big cheer (top 10%), Cheer (top 35%) or Crowd noise."""
+    order = sorted(candidates, key=lambda m: m["score"])
+    n = len(order)
+    for i, m in enumerate(order):
+        m["rank"] = (i + 0.5) / n if n else 1.0
+        if m.get("crowd"):
+            kind = ("Big cheer" if m["rank"] >= 0.9 else "Cheer" if m["rank"] >= 0.65
+                    else "Crowd noise")
+            rest = m["found"].split(" · ", 1)
+            words = " · " + rest[1] if len(rest) > 1 and rest[0].startswith(
+                ("Crowd noise", "Cheer", "Big cheer")) else ""
+            m["found"] = f"{kind} (+{m['crowd']:.0f} dB, {m.get('dur', 0):.0f} s)" + words
+    return candidates
+
+
 def pick_moments(candidates, strictness, max_n=0):
-    """The moments that pass the slider, strongest first if capped, back in time order.
-    strictness runs SENS_MIN (keep almost everything) to SENS_MAX (only huge reactions).
-    Each different keyword counts like WORD_DB of crowd noise, so a lone "nice" drops out
-    just past the middle-left of the slider, while words said during a cheer last longest."""
+    """The moments that pass the Fewer/More slider, back in time order. The slider keeps a
+    share of this match's moments, strongest first: everything at "more", about the top
+    fifth in the middle, the top 3% at "fewer". 'At most' then caps the count."""
     t = (strictness - SENS_MIN) / (SENS_MAX - SENS_MIN)          # 0 .. 1
-    min_dur = 0.5 + 2.5 * t                                       # cheers must last longer
-    keep = []
-    for m in candidates:
-        crowd, dur, words = m.get("crowd", 0), m.get("dur", 0), m.get("words", 0)
-        if dur < min_dur:
-            crowd *= 0.5                         # a quick shout counts for less than a cheer
-        if crowd + WORD_DB * words >= strictness:
-            keep.append(m)
+    share = KEEP_AT_MAX ** t
+    if any("rank" not in m for m in candidates):
+        rank_moments(candidates)
+    keep = [m for m in candidates if m["rank"] >= 1 - share - 1e-9]
+    if not keep and candidates:
+        keep = [max(candidates, key=lambda m: m["score"])]
     if max_n and len(keep) > max_n:
         keep = sorted(keep, key=lambda m: -m["score"])[:max_n]
     return sorted(keep, key=lambda m: m["time"])
@@ -788,7 +805,7 @@ class App:
         row = ttk.Frame(f2)
         row.pack(fill="x", padx=8, pady=(2, 8))
         ttk.Label(row, text="Moments:").pack(side="left")
-        self.sens = tk.DoubleVar(value=min(SENS_MAX, max(SENS_MIN, s["sensitivity"])))
+        self.sens = tk.DoubleVar(value=min(SENS_MAX, max(SENS_MIN, s["strictness"])))
         ttk.Label(row, text="more").pack(side="left", padx=(8, 2))
         ttk.Scale(row, from_=SENS_MIN, to=SENS_MAX, variable=self.sens, length=220,
                   command=lambda v: self.schedule_filter()).pack(side="left")
@@ -1247,7 +1264,7 @@ class App:
                     events += k
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
-        candidates = group_events(events)
+        candidates = rank_moments(group_events(events))
         self.q.put(("candidates", candidates))
         self.q.put(("status", f"Listened to the match in {fmt(time.time() - t0)}. Move the "
                               "Fewer/More slider or set a limit to change the list instantly."))
@@ -1394,7 +1411,7 @@ class App:
             s.update(before=int(self.before.get()), after=int(self.after.get()))
         except (tk.TclError, ValueError):
             pass
-        s.update(sensitivity=round(self.sens.get(), 1), use_crowd=self.use_crowd.get(),
+        s.update(strictness=round(self.sens.get()), use_crowd=self.use_crowd.get(),
                  use_keywords=self.use_keywords.get(), model=self.model.get(),
                  gpu=self.gpu.get(), labels=self.labels.get(), wind_filter=self.wind.get(),
                  reel_wind=self.reel_wind.get(), max_moments=self.max_n.get())
