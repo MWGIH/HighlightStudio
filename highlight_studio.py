@@ -64,7 +64,6 @@ VIDEO_TYPES = [("Video files", "*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.MP4 *.MOV
                ("All files", "*.*")]
 SPEECH_PACKAGES = ["faster-whisper", "nvidia-cublas-cu12", "nvidia-cudnn-cu12==9.*"]
 WINDOW = 0.5            # seconds per loudness reading
-GROUP_GAP = 10.0        # events closer than this become one moment
 FLOOR = 4.0             # crowd rises found during the search; the slider then picks from them
 SENS_MIN, SENS_MAX = 0, 100   # Fewer/More slider: 0 keeps everything, 100 only the very best
 KEEP_AT_MAX = 0.03      # share of a match's moments kept at the "fewer" end (top 3%)
@@ -512,16 +511,28 @@ def keyword_events(wav, phrases, model_name, use_gpu, total, progress, status):
     return events
 
 
+CLAIM_BEFORE, CLAIM_AFTER = 8.0, 5.0   # seconds a moment takes in around its loudest point
+
+
 def group_events(events):
-    events = sorted(events, key=lambda e: e["time"])
-    moments, cur = [], None
-    for e in events:
-        if cur and e["time"] - cur["last"] <= GROUP_GAP:
-            cur["events"].append(e)
-            cur["last"] = e["time"]
+    """Turn events into moments. The strongest crowd reactions go first and each claims
+    the few seconds around it (roughly what its clip shows); weaker events and keywords
+    in that stretch join it, anything outside starts its own moment. (Chaining events
+    that were each within 10 s of the last let a long noisy spell swallow a goal.)"""
+    crowd = sorted([e for e in events if e["kind"] == "crowd"], key=lambda e: -e["score"])
+    words = sorted([e for e in events if e["kind"] != "crowd"], key=lambda e: e["time"])
+    moments = []
+    for e in crowd + words:
+        home = None
+        for m in moments:
+            if m["at"] - CLAIM_BEFORE <= e["time"] <= m["at"] + CLAIM_AFTER:
+                if home is None or abs(e["time"] - m["at"]) < abs(e["time"] - home["at"]):
+                    home = m
+        if home:
+            home["events"].append(e)
         else:
-            cur = {"events": [e], "last": e["time"]}
-            moments.append(cur)
+            moments.append({"events": [e], "at": e["time"]})
+    moments.sort(key=lambda m: m["at"])
     out = []
     for m in moments:
         crowd = max([e["score"] for e in m["events"] if e["kind"] == "crowd"] or [0])
@@ -535,9 +546,7 @@ def group_events(events):
                 if not any(b != o and re.search(rf"\b{re.escape(b)}\b", o) for o in bare)]
         dur = max([e.get("dur", 0) for e in m["events"] if e["kind"] == "crowd"] or [0])
         parts = ([f"Crowd noise +{crowd:.0f} dB"] if crowd else []) + said
-        crowd_ev = [e for e in m["events"] if e["kind"] == "crowd"]
-        when = (max(crowd_ev, key=lambda e: e["score"])["time"] if crowd_ev
-                else m["events"][0]["time"])
+        when = m["at"]                       # the loudest point (or the first keyword)
         out.append({"time": when, "found": " · ".join(parts),
                     "crowd": round(crowd, 1), "dur": dur, "words": len(said),
                     "score": round(moment_score(crowd, dur, len(said)), 1),

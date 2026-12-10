@@ -50,7 +50,7 @@ See [`README.txt`](README.txt) for the full guide and settings.
 | Wind | Loudness in the rumble range (40–250 Hz). A spike is ignored when the rumble jumps much more than the voices, or when the rumble is more than 8 dB louder than the voice range at that moment. |
 | Keywords | Word-level timestamps from Whisper (`small.en` "Accurate" or `base.en` "Fast"), matched against `default_keywords.txt` + `my_keywords.txt`. Stretched sounds match (`ahhhh` = `ah`). |
 
-Signals within 10 s of each other are merged into one moment. Each clip runs from *before* to *after* the moment (default 10 s / 6 s).
+The strongest reactions are placed first and each takes in the signals from 8 s before to 5 s after its loudest point; anything else becomes its own moment, so a long noisy spell can't swallow a quieter goal. Each clip runs from *before* to *after* the moment (default 10 s / 6 s).
 
 **Fewer / more:** the search notes everything, then each moment is ranked against the rest of *that* match by crowd rise + 1.5 × seconds it lasts (up to 6 s) + 4 per different keyword. The slider (0–100) keeps a share of them, strongest first: all at 0, about the top fifth at 50, the top 3% at 100. Moments are labelled *Big cheer* (top 10%), *Cheer* (top 35%) or *Crowd noise*. **At most** caps the count.
 
