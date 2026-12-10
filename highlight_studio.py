@@ -58,11 +58,15 @@ VIDEO_TYPES = [("Video files", "*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.MP4 *.MOV
 SPEECH_PACKAGES = ["faster-whisper", "nvidia-cublas-cu12", "nvidia-cudnn-cu12==9.*"]
 WINDOW = 0.5            # seconds per loudness reading
 GROUP_GAP = 10.0        # events closer than this become one moment
+FLOOR = 4.0             # crowd rises found during the search; the slider then picks from them
+SENS_MIN, SENS_MAX = 4, 30
+WORD_DB = 8.0           # what one keyword is worth on the Fewer/More slider
+MAX_MOMENTS = ["No limit", "10", "15", "20", "25", "30", "40", "50"]
 SPEECH_MODELS = {"Fast": "base.en", "Accurate": "small.en"}
 
 DEFAULTS = {"before": 10, "after": 6, "sensitivity": 8, "use_crowd": True,
             "use_keywords": True, "model": "Accurate", "gpu": True, "labels": True,
-            "wind_filter": True, "reel_wind": "Reduce",
+            "wind_filter": True, "reel_wind": "Reduce", "max_moments": "No limit",
             "last_dir": os.path.expanduser("~")}
 
 
@@ -326,7 +330,7 @@ def crowd_events(bands, sensitivity, wind_filter=True, wind_log=None):
                     best = j
                 j += 1
             events.append({"time": i * WINDOW, "kind": "crowd", "score": score[best],
-                           "text": f"Crowd +{score[best]:.0f} dB"})
+                           "dur": (j - i) * WINDOW, "text": f"Crowd +{score[best]:.0f} dB"})
             i = j
         else:
             i += 1
@@ -401,10 +405,38 @@ def group_events(events):
         bare = [s.strip("“”") for s in said]
         said = [s for s, b in zip(said, bare)
                 if not any(b != o and re.search(rf"\b{re.escape(b)}\b", o) for o in bare)]
+        dur = max([e.get("dur", 0) for e in m["events"] if e["kind"] == "crowd"] or [0])
         parts = ([f"Crowd noise +{crowd:.0f} dB"] if crowd else []) + said
         out.append({"time": m["events"][0]["time"], "found": " · ".join(parts),
-                    "score": crowd + 6 * len(said), "label": "", "keep": True})
+                    "crowd": round(crowd, 1), "dur": dur, "words": len(said),
+                    "score": round(moment_score(crowd, dur, len(said)), 1),
+                    "label": "", "keep": True})
     return out
+
+
+def moment_score(crowd, dur, words):
+    """How strong a moment is: the size of the crowd reaction, a bonus when it lasts (a real
+    cheer goes on; a single shout doesn't), and a bonus for each different keyword heard."""
+    return crowd + 1.5 * min(dur, 6) + 4 * words
+
+
+def pick_moments(candidates, strictness, max_n=0):
+    """The moments that pass the slider, strongest first if capped, back in time order.
+    strictness runs SENS_MIN (keep almost everything) to SENS_MAX (only huge reactions).
+    Each different keyword counts like WORD_DB of crowd noise, so a lone "nice" drops out
+    just past the middle-left of the slider, while words said during a cheer last longest."""
+    t = (strictness - SENS_MIN) / (SENS_MAX - SENS_MIN)          # 0 .. 1
+    min_dur = 0.5 + 2.5 * t                                       # cheers must last longer
+    keep = []
+    for m in candidates:
+        crowd, dur, words = m.get("crowd", 0), m.get("dur", 0), m.get("words", 0)
+        if dur < min_dur:
+            crowd *= 0.5                         # a quick shout counts for less than a cheer
+        if crowd + WORD_DB * words >= strictness:
+            keep.append(m)
+    if max_n and len(keep) > max_n:
+        keep = sorted(keep, key=lambda m: -m["score"])[:max_n]
+    return sorted(keep, key=lambda m: m["time"])
 
 
 # ======================================================================= building
@@ -700,6 +732,7 @@ class App:
         self.q = queue.Queue()
         self.busy = False
         self.moments = []
+        self.candidates = []        # everything heard; the slider and limit pick from these
         self.match = None
         self.settings = dict(DEFAULTS)
         try:
@@ -754,11 +787,22 @@ class App:
 
         row = ttk.Frame(f2)
         row.pack(fill="x", padx=8, pady=(2, 8))
-        ttk.Label(row, text="Crowd sensitivity:").pack(side="left")
-        self.sens = tk.DoubleVar(value=s["sensitivity"])
+        ttk.Label(row, text="Moments:").pack(side="left")
+        self.sens = tk.DoubleVar(value=min(SENS_MAX, max(SENS_MIN, s["sensitivity"])))
         ttk.Label(row, text="more").pack(side="left", padx=(8, 2))
-        ttk.Scale(row, from_=4, to=16, variable=self.sens, length=160).pack(side="left")
-        ttk.Label(row, text="fewer").pack(side="left", padx=(2, 16))
+        ttk.Scale(row, from_=SENS_MIN, to=SENS_MAX, variable=self.sens, length=220,
+                  command=lambda v: self.schedule_filter()).pack(side="left")
+        ttk.Label(row, text="fewer").pack(side="left", padx=(2, 10))
+        ttk.Label(row, text="At most:").pack(side="left")
+        self.max_n = tk.StringVar(value=s["max_moments"] if s["max_moments"] in MAX_MOMENTS
+                                  else "No limit")
+        cb = ttk.Combobox(row, textvariable=self.max_n, values=MAX_MOMENTS, width=8,
+                          state="readonly")
+        cb.pack(side="left", padx=(4, 6))
+        cb.bind("<<ComboboxSelected>>", lambda e: self.apply_filter())
+        self.count_var = tk.StringVar()
+        ttk.Label(row, textvariable=self.count_var, foreground="#555555").pack(
+            side="left", padx=(0, 16))
         self.wind = tk.BooleanVar(value=s["wind_filter"])
         ttk.Checkbutton(row, text="Ignore wind noise", variable=self.wind).pack(side="left")
         self.find_btn = ttk.Button(row, text="Find highlights", command=self.find)
@@ -888,7 +932,11 @@ class App:
             return
         try:
             with open(p, "w", encoding="utf-8") as f:
-                json.dump({"files": self.files(), "moments": self.moments}, f, indent=1)
+                # moments and candidates share objects: store candidates once, moments by index
+                idx = {id(c): i for i, c in enumerate(self.candidates)}
+                json.dump({"files": self.files(), "candidates": self.candidates,
+                           "shown": [idx[id(m)] for m in self.moments if id(m) in idx],
+                           "own": [m for m in self.moments if id(m) not in idx]}, f, indent=1)
         except OSError:
             pass
 
@@ -901,13 +949,51 @@ class App:
                 data = json.load(f)
         except (OSError, ValueError):
             return
-        if data.get("moments") and messagebox.askyesno(
+        if "candidates" in data:                 # current format
+            cands = data["candidates"]
+            moments = [cands[i] for i in data.get("shown", []) if i < len(cands)]
+            moments += data.get("own", [])
+        else:                                    # older saves: just the list
+            cands, moments = [], data.get("moments", [])
+        if moments and messagebox.askyesno(
                 "Saved highlights found",
-                f"You already picked {len(data['moments'])} moments for this match.\n"
+                f"You already picked {len(moments)} moments for this match.\n"
                 "Load them?"):
-            self.moments = data["moments"]
+            self.candidates = cands
+            self.moments = moments
             self.refresh()
+            self.show_count()
             self.status.set("Loaded your saved moments.")
+
+    # ------------------------------------------------------------------ fewer / more
+    def schedule_filter(self):
+        if getattr(self, "filter_job", None):
+            self.root.after_cancel(self.filter_job)
+        self.filter_job = self.root.after(120, self.apply_filter)
+
+    def apply_filter(self):
+        """Rebuild the list from everything heard, keeping your ticks, labels, nudges and
+        moments you added; ones you removed stay removed."""
+        self.filter_job = None
+        if not self.candidates:
+            self.show_count()
+            return
+        n = 0 if self.max_n.get() == "No limit" else int(self.max_n.get())
+        pool = [c for c in self.candidates if not c.get("removed")]
+        picked = pick_moments(pool, self.sens.get(), n)
+        own = [m for m in self.moments if m.get("manual") or m.get("found") == "Added by you"]
+        keep_sel = {id(m) for m in self.selected()}
+        self.moments = picked + own
+        self.refresh(keep_sel)
+        self.show_count()
+        self.save_session()
+
+    def show_count(self):
+        if self.candidates:
+            pool = sum(1 for c in self.candidates if not c.get("removed"))
+            self.count_var.set(f"{len(self.moments)} of {pool} shown")
+        else:
+            self.count_var.set("")
 
     # ------------------------------------------------------------------ moment list
     def refresh(self, keep_sel=None):
@@ -986,13 +1072,15 @@ class App:
             return
         label = simpledialog.askstring("Add moment", "Label (optional):", parent=self.root) or ""
         m = {"time": secs, "found": "Added by you", "score": 99, "label": label.strip(),
-             "keep": True}
+             "keep": True, "manual": True}
         self.moments.append(m)
         self.refresh({id(m)})
         self.save_session()
 
     def remove_moment(self):
         sel = {id(m) for m in self.selected()}
+        for m in self.selected():
+            m["removed"] = True                  # so moving the slider doesn't bring it back
         self.moments = [m for m in self.moments if id(m) not in sel]
         self.refresh()
         self.save_session()
@@ -1136,10 +1224,10 @@ class App:
             events = []
             if use_crowd:
                 self.status_cb("Listening for cheers and groans ...")
-                c = crowd_events(loudness_levels(wav, wind), sens, wind,
+                c = crowd_events(loudness_levels(wav, wind), FLOOR, wind,
                                  lambda g: self.q.put(("log", f"Wind filter: ignored {g} "
                                                               "wind gust(s).")))
-                self.q.put(("log", f"Crowd: {len(c)} spikes found."))
+                self.q.put(("log", f"Crowd: {len(c)} rises found."))
                 events += c
             if use_keywords:
                 phrases = load_keywords()
@@ -1159,10 +1247,10 @@ class App:
                     events += k
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
-        moments = group_events(events)
-        self.q.put(("moments", moments))
-        self.q.put(("status", f"Found {len(moments)} moments in {fmt(time.time() - t0)}. "
-                              "Untick the ones you don't want."))
+        candidates = group_events(events)
+        self.q.put(("candidates", candidates))
+        self.q.put(("status", f"Listened to the match in {fmt(time.time() - t0)}. Move the "
+                              "Fewer/More slider or set a limit to change the list instantly."))
 
     def build(self):
         if self.busy:
@@ -1223,11 +1311,11 @@ class App:
                     self.log(msg[1])
                 elif kind == "progress":
                     self.prog.configure(maximum=max(msg[2], 1), value=msg[1])
-                elif kind == "moments":
+                elif kind == "candidates":
                     self.prog.configure(value=self.prog["maximum"])
-                    self.moments = msg[1]
-                    self.refresh()
-                    self.save_session()
+                    self.candidates = msg[1]
+                    self.moments = []
+                    self.apply_filter()
                 elif kind == "built":
                     _, out, n, d = msg
                     self.status.set(f"Done: {n} clips, {fmt(d)} long.")
@@ -1309,7 +1397,7 @@ class App:
         s.update(sensitivity=round(self.sens.get(), 1), use_crowd=self.use_crowd.get(),
                  use_keywords=self.use_keywords.get(), model=self.model.get(),
                  gpu=self.gpu.get(), labels=self.labels.get(), wind_filter=self.wind.get(),
-                 reel_wind=self.reel_wind.get())
+                 reel_wind=self.reel_wind.get(), max_moments=self.max_n.get())
         try:
             with open(SETTINGS_FILE, "w", encoding="utf-8") as f:
                 json.dump(s, f, indent=1)

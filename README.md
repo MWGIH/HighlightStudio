@@ -13,6 +13,7 @@ Everything runs locally. Nothing is uploaded.
 - **Wind removed from the reel's sound:** choose *Reduce* (default) to cut wind rumble by about 17 dB with voices unchanged, *Strong* to cut about 25 dB, or *Keep*. The player previews with the same setting.
 - **Built-in player:** click a moment to play its clip with sound. Click the timeline to jump. An orange mark shows where the moment happens.
 - **Your own keywords** go in `my_keywords.txt`. Add player names, chants or anything people shout. Turn off a built-in word with `-word`. Updates never touch this file.
+- **Fewer / more slider and "At most" limit** change the list instantly after one search, from every little shout to just the goals.
 - **Review tools:** tick or untick moments, label them (labels appear on screen in the reel), nudge a moment 2 s earlier or later, or add moments it missed.
 - **Several files form one match:** add both halves in order, and MP4, MOV, MKV and WebM can be mixed.
 - **Output** as MP4 (GPU-encoded on NVIDIA cards when available) or WebM.
@@ -39,11 +40,13 @@ See [`README.txt`](README.txt) for the full guide and settings.
 
 | Signal | How |
 | --- | --- |
-| Crowd noise | Loudness in the voice range (800–3800 Hz) every 0.5 s, compared with the surrounding minute. A rise above the sensitivity (default 8 dB) lasting over about 1 s counts. |
+| Crowd noise | Loudness in the voice range (800–3800 Hz) every 0.5 s, compared with the surrounding minute. Every rise of 4 dB or more is noted with its size and how long it lasts. |
 | Wind | Loudness in the rumble range (40–250 Hz). A spike is ignored when the rumble jumps much more than the voices, or when the rumble is more than 8 dB louder than the voice range at that moment. |
 | Keywords | Word-level timestamps from Whisper (`small.en` "Accurate" or `base.en` "Fast"), matched against `default_keywords.txt` + `my_keywords.txt`. Stretched sounds match (`ahhhh` = `ah`). |
 
 Signals within 10 s of each other are merged into one moment. Each clip runs from *before* to *after* the moment (default 10 s / 6 s).
+
+**Fewer / more:** the search notes everything; the slider (4–30) then picks instantly, without searching again. A moment is kept when its crowd rise plus 8 dB for each different keyword reaches the slider value. Towards *fewer*, a rise must also last longer (0.5 s up to 3 s) or it only counts half. **At most** keeps the strongest N moments, ranked by rise + 1.5 × seconds it lasts (up to 6 s) + 4 per keyword.
 
 **Reel sound:** *Reduce* removes the deepest rumble (high-pass at 90 Hz). It then squashes the low band (below 250 Hz) only when a gust hits, so normal low sounds like a ball being kicked survive, and lightly removes steady breeze. *Strong* does the same harder (150 Hz / 400 Hz).
 

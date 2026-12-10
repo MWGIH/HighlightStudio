@@ -49,8 +49,15 @@ my_keywords.txt with a minus in front, e.g.  -nice
 
 SETTINGS
 --------
-Crowd sensitivity   Slide towards "more" if a quiet sideline misses goals,
-                    towards "fewer" if chatter adds too many moments.
+Moments: more/fewer  Changes the list instantly after a search - no need to
+                    search again. Towards "fewer", a cheer has to be louder
+                    AND last longer, and words like "nice" said on their own
+                    drop out first; words said during a cheer stay longest.
+                    Far right leaves only the biggest reactions (goals).
+At most             Keep only the strongest 10, 15, 20... moments. Handy
+                    when you want a reel of a set length.
+                    Moments you removed stay removed and ones you added
+                    stay, whatever you do with these two.
 Ignore wind noise   On by default. Ignores gusts of wind on the microphone
                     (low rumble) and filters it out before listening for
                     keywords. The box at the bottom says how many it ignored.
