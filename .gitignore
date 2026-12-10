@@ -15,3 +15,5 @@ __pycache__/
 *.webm
 *.mov
 *.mkv
+voice.txt
+rumble.txt
