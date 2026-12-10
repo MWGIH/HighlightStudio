@@ -17,3 +17,4 @@ __pycache__/
 *.mkv
 voice.txt
 rumble.txt
+*.wav
