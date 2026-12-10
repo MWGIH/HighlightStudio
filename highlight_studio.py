@@ -231,7 +231,13 @@ def extract_audio(match, wav):
     for f in match.files:
         cmd += ["-i", f]
     n = len(match.files)
-    fc = "".join(f"[{i}:a]" for i in range(n)) + f"concat=n={n}:v=0:a=1[a]"
+    # Pin each file's sound to that file's exact length on the video timeline: gaps in a
+    # camera's audio are filled with silence and any overrun trimmed, so a moment found
+    # in the sound lands on the same second of the video, even hours and files later.
+    fc = "".join(f"[{i}:a]aresample=16000:async=1:first_pts=0,apad,"
+                 f"atrim=end={d:.3f},asetpts=N/SR/TB[a{i}];"
+                 for i, d in enumerate(match.durations))
+    fc += "".join(f"[a{i}]" for i in range(n)) + f"concat=n={n}:v=0:a=1[a]"
     run(cmd + ["-filter_complex", fc, "-map", "[a]", "-ac", "1", "-ar", "16000",
                "-c:a", "pcm_s16le", wav])
 
@@ -329,8 +335,11 @@ def crowd_events(bands, sensitivity, wind_filter=True, wind_log=None):
                 if score[j] > score[best]:
                     best = j
                 j += 1
-            events.append({"time": i * WINDOW, "kind": "crowd", "score": score[best],
-                           "dur": (j - i) * WINDOW, "text": f"Crowd +{score[best]:.0f} dB"})
+            # the moment is the LOUDEST point, not where the noise began to rise: a long
+            # build-up ends in the big shout, and the clip must include it
+            events.append({"time": best * WINDOW, "start": i * WINDOW, "kind": "crowd",
+                           "score": score[best], "dur": (j - i) * WINDOW,
+                           "text": f"Crowd +{score[best]:.0f} dB"})
             i = j
         else:
             i += 1
@@ -409,7 +418,10 @@ def group_events(events):
                 if not any(b != o and re.search(rf"\b{re.escape(b)}\b", o) for o in bare)]
         dur = max([e.get("dur", 0) for e in m["events"] if e["kind"] == "crowd"] or [0])
         parts = ([f"Crowd noise +{crowd:.0f} dB"] if crowd else []) + said
-        out.append({"time": m["events"][0]["time"], "found": " · ".join(parts),
+        crowd_ev = [e for e in m["events"] if e["kind"] == "crowd"]
+        when = (max(crowd_ev, key=lambda e: e["score"])["time"] if crowd_ev
+                else m["events"][0]["time"])
+        out.append({"time": when, "found": " · ".join(parts),
                     "crowd": round(crowd, 1), "dur": dur, "words": len(said),
                     "score": round(moment_score(crowd, dur, len(said)), 1),
                     "label": "", "keep": True})
@@ -546,6 +558,7 @@ def build_reel(match, moments, before, after, out, gpu, labels, progress, status
 class Player:
     """Plays a clip inside the window: pictures from FFmpeg, sound from ffplay (no window)."""
     W, H, FPS = 400, 225, 25
+    AUDIO_LAG = 0.2     # seconds ffplay takes to start making sound
 
     def __init__(self, parent, root, open_external, audio_filter=lambda: None):
         self.root = root
@@ -577,7 +590,7 @@ class Player:
         self.time_lbl = ttk.Label(ctl, text="", width=12, anchor="e")
         self.time_lbl.pack(side="right", padx=6)
         self.clip = None
-        self.proc = self.audio = None
+        self.proc = self.audio = self.audio_src = None
         self.playing = False
         self.gen = 0
         self.pos = 0.0
@@ -642,14 +655,24 @@ class Player:
         threading.Thread(target=self.reader, args=(self.proc, self.frames, gen),
                          daemon=True).start()
         ffplay = shutil.which("ffplay")
+        self.sync_t0 = None
         if self.sound.get() and ffplay:
+            # FFmpeg cuts the sound at the exact point (ffplay on its own jumps back to the
+            # nearest keyframe, seconds early) and hands it to ffplay to play
             af = self.audio_filter()
-            self.audio = subprocess.Popen(
-                [ffplay, "-nodisp", "-autoexit", "-loglevel", "quiet",
-                 "-ss", f"{c['start'] + offset:.3f}", "-t", f"{c['dur'] - offset:.3f}",
-                 *(["-af", af] if af else []), c["src"]],
-                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            self.audio_src = subprocess.Popen(
+                [ffmpeg, "-hide_banner", "-loglevel", "error", "-ss", f"{c['start'] + offset:.3f}",
+                 "-i", c["src"], "-t", f"{c['dur'] - offset:.3f}", "-vn",
+                 *(["-af", af] if af else []), "-ac", "2", "-ar", "48000", "-f", "wav", "-"],
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL,
                 creationflags=NO_WINDOW)
+            self.audio = subprocess.Popen(
+                [ffplay, "-nodisp", "-autoexit", "-loglevel", "quiet", "-f", "wav", "-i", "pipe:0"],
+                stdin=self.audio_src.stdout, stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL, creationflags=NO_WINDOW)
+            self.audio_src.stdout.close()      # ffplay owns the pipe now
+            # the picture follows the sound's clock: frames are shown (or skipped) to match
+            self.sync_t0 = time.perf_counter() + self.AUDIO_LAG
         self.playing = True
         self.t0 = None
         self.shown = 0
@@ -666,7 +689,13 @@ class Player:
                     p.kill()
                 except OSError:
                     pass
-        self.proc = self.audio = None
+        src = getattr(self, "audio_src", None)
+        if src and src.poll() is None:
+            try:
+                src.kill()
+            except OSError:
+                pass
+        self.proc = self.audio = self.audio_src = None
         try:
             self.play_btn.configure(text="▶ Play")
         except tk.TclError:
@@ -700,7 +729,7 @@ class Player:
                 return
             if latest is None:
                 return self.finish()
-            self.t0 = now
+            self.t0 = self.sync_t0 or now        # with sound: the moment the sound started
             self.shown = 1
         else:
             target = int((now - self.t0) * self.FPS) + 1

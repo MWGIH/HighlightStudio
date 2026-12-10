@@ -1,0 +1,960 @@
+frame:0    pts:0       pts_time:0
+lavfi.astats.Overall.RMS_level=-55.147540
+frame:1    pts:4000    pts_time:0.5
+lavfi.astats.Overall.RMS_level=-55.473828
+frame:2    pts:8000    pts_time:1
+lavfi.astats.Overall.RMS_level=-55.711559
+frame:3    pts:12000   pts_time:1.5
+lavfi.astats.Overall.RMS_level=-55.051272
+frame:4    pts:16000   pts_time:2
+lavfi.astats.Overall.RMS_level=-55.238992
+frame:5    pts:20000   pts_time:2.5
+lavfi.astats.Overall.RMS_level=-55.722874
+frame:6    pts:24000   pts_time:3
+lavfi.astats.Overall.RMS_level=-55.288466
+frame:7    pts:28000   pts_time:3.5
+lavfi.astats.Overall.RMS_level=-55.302825
+frame:8    pts:32000   pts_time:4
+lavfi.astats.Overall.RMS_level=-55.406271
+frame:9    pts:36000   pts_time:4.5
+lavfi.astats.Overall.RMS_level=-55.487459
+frame:10   pts:40000   pts_time:5
+lavfi.astats.Overall.RMS_level=-55.949538
+frame:11   pts:44000   pts_time:5.5
+lavfi.astats.Overall.RMS_level=-55.306169
+frame:12   pts:48000   pts_time:6
+lavfi.astats.Overall.RMS_level=-55.610285
+frame:13   pts:52000   pts_time:6.5
+lavfi.astats.Overall.RMS_level=-55.714488
+frame:14   pts:56000   pts_time:7
+lavfi.astats.Overall.RMS_level=-55.551030
+frame:15   pts:60000   pts_time:7.5
+lavfi.astats.Overall.RMS_level=-55.718533
+frame:16   pts:64000   pts_time:8
+lavfi.astats.Overall.RMS_level=-54.565665
+frame:17   pts:68000   pts_time:8.5
+lavfi.astats.Overall.RMS_level=-55.698845
+frame:18   pts:72000   pts_time:9
+lavfi.astats.Overall.RMS_level=-54.760185
+frame:19   pts:76000   pts_time:9.5
+lavfi.astats.Overall.RMS_level=-55.489298
+frame:20   pts:80000   pts_time:10
+lavfi.astats.Overall.RMS_level=-55.395980
+frame:21   pts:84000   pts_time:10.5
+lavfi.astats.Overall.RMS_level=-55.074545
+frame:22   pts:88000   pts_time:11
+lavfi.astats.Overall.RMS_level=-54.901949
+frame:23   pts:92000   pts_time:11.5
+lavfi.astats.Overall.RMS_level=-55.314914
+frame:24   pts:96000   pts_time:12
+lavfi.astats.Overall.RMS_level=-56.315740
+frame:25   pts:100000  pts_time:12.5
+lavfi.astats.Overall.RMS_level=-55.358414
+frame:26   pts:104000  pts_time:13
+lavfi.astats.Overall.RMS_level=-55.441675
+frame:27   pts:108000  pts_time:13.5
+lavfi.astats.Overall.RMS_level=-56.348473
+frame:28   pts:112000  pts_time:14
+lavfi.astats.Overall.RMS_level=-55.500506
+frame:29   pts:116000  pts_time:14.5
+lavfi.astats.Overall.RMS_level=-54.763376
+frame:30   pts:120000  pts_time:15
+lavfi.astats.Overall.RMS_level=-55.709362
+frame:31   pts:124000  pts_time:15.5
+lavfi.astats.Overall.RMS_level=-55.604089
+frame:32   pts:128000  pts_time:16
+lavfi.astats.Overall.RMS_level=-54.846021
+frame:33   pts:132000  pts_time:16.5
+lavfi.astats.Overall.RMS_level=-55.419234
+frame:34   pts:136000  pts_time:17
+lavfi.astats.Overall.RMS_level=-55.357250
+frame:35   pts:140000  pts_time:17.5
+lavfi.astats.Overall.RMS_level=-55.402810
+frame:36   pts:144000  pts_time:18
+lavfi.astats.Overall.RMS_level=-55.604262
+frame:37   pts:148000  pts_time:18.5
+lavfi.astats.Overall.RMS_level=-54.723532
+frame:38   pts:152000  pts_time:19
+lavfi.astats.Overall.RMS_level=-54.825467
+frame:39   pts:156000  pts_time:19.5
+lavfi.astats.Overall.RMS_level=-55.513238
+frame:40   pts:160000  pts_time:20
+lavfi.astats.Overall.RMS_level=-55.701514
+frame:41   pts:164000  pts_time:20.5
+lavfi.astats.Overall.RMS_level=-55.373445
+frame:42   pts:168000  pts_time:21
+lavfi.astats.Overall.RMS_level=-55.375426
+frame:43   pts:172000  pts_time:21.5
+lavfi.astats.Overall.RMS_level=-55.097559
+frame:44   pts:176000  pts_time:22
+lavfi.astats.Overall.RMS_level=-55.512677
+frame:45   pts:180000  pts_time:22.5
+lavfi.astats.Overall.RMS_level=-55.425155
+frame:46   pts:184000  pts_time:23
+lavfi.astats.Overall.RMS_level=-54.742385
+frame:47   pts:188000  pts_time:23.5
+lavfi.astats.Overall.RMS_level=-55.743598
+frame:48   pts:192000  pts_time:24
+lavfi.astats.Overall.RMS_level=-55.083359
+frame:49   pts:196000  pts_time:24.5
+lavfi.astats.Overall.RMS_level=-55.030217
+frame:50   pts:200000  pts_time:25
+lavfi.astats.Overall.RMS_level=-55.358128
+frame:51   pts:204000  pts_time:25.5
+lavfi.astats.Overall.RMS_level=-55.106072
+frame:52   pts:208000  pts_time:26
+lavfi.astats.Overall.RMS_level=-55.239380
+frame:53   pts:212000  pts_time:26.5
+lavfi.astats.Overall.RMS_level=-56.020381
+frame:54   pts:216000  pts_time:27
+lavfi.astats.Overall.RMS_level=-55.147469
+frame:55   pts:220000  pts_time:27.5
+lavfi.astats.Overall.RMS_level=-55.778868
+frame:56   pts:224000  pts_time:28
+lavfi.astats.Overall.RMS_level=-55.414647
+frame:57   pts:228000  pts_time:28.5
+lavfi.astats.Overall.RMS_level=-55.027968
+frame:58   pts:232000  pts_time:29
+lavfi.astats.Overall.RMS_level=-55.416439
+frame:59   pts:236000  pts_time:29.5
+lavfi.astats.Overall.RMS_level=-55.519867
+frame:60   pts:240000  pts_time:30
+lavfi.astats.Overall.RMS_level=-55.301201
+frame:61   pts:244000  pts_time:30.5
+lavfi.astats.Overall.RMS_level=-55.492791
+frame:62   pts:248000  pts_time:31
+lavfi.astats.Overall.RMS_level=-55.285358
+frame:63   pts:252000  pts_time:31.5
+lavfi.astats.Overall.RMS_level=-55.198493
+frame:64   pts:256000  pts_time:32
+lavfi.astats.Overall.RMS_level=-55.266445
+frame:65   pts:260000  pts_time:32.5
+lavfi.astats.Overall.RMS_level=-55.215132
+frame:66   pts:264000  pts_time:33
+lavfi.astats.Overall.RMS_level=-56.103797
+frame:67   pts:268000  pts_time:33.5
+lavfi.astats.Overall.RMS_level=-54.953259
+frame:68   pts:272000  pts_time:34
+lavfi.astats.Overall.RMS_level=-55.539388
+frame:69   pts:276000  pts_time:34.5
+lavfi.astats.Overall.RMS_level=-54.932943
+frame:70   pts:280000  pts_time:35
+lavfi.astats.Overall.RMS_level=-55.385833
+frame:71   pts:284000  pts_time:35.5
+lavfi.astats.Overall.RMS_level=-55.211969
+frame:72   pts:288000  pts_time:36
+lavfi.astats.Overall.RMS_level=-55.198475
+frame:73   pts:292000  pts_time:36.5
+lavfi.astats.Overall.RMS_level=-55.152119
+frame:74   pts:296000  pts_time:37
+lavfi.astats.Overall.RMS_level=-55.607946
+frame:75   pts:300000  pts_time:37.5
+lavfi.astats.Overall.RMS_level=-55.245575
+frame:76   pts:304000  pts_time:38
+lavfi.astats.Overall.RMS_level=-55.774669
+frame:77   pts:308000  pts_time:38.5
+lavfi.astats.Overall.RMS_level=-55.471392
+frame:78   pts:312000  pts_time:39
+lavfi.astats.Overall.RMS_level=-55.839716
+frame:79   pts:316000  pts_time:39.5
+lavfi.astats.Overall.RMS_level=-54.969784
+frame:80   pts:320000  pts_time:40
+lavfi.astats.Overall.RMS_level=-55.228249
+frame:81   pts:324000  pts_time:40.5
+lavfi.astats.Overall.RMS_level=-55.662149
+frame:82   pts:328000  pts_time:41
+lavfi.astats.Overall.RMS_level=-55.626504
+frame:83   pts:332000  pts_time:41.5
+lavfi.astats.Overall.RMS_level=-55.303111
+frame:84   pts:336000  pts_time:42
+lavfi.astats.Overall.RMS_level=-55.592097
+frame:85   pts:340000  pts_time:42.5
+lavfi.astats.Overall.RMS_level=-55.529925
+frame:86   pts:344000  pts_time:43
+lavfi.astats.Overall.RMS_level=-55.114421
+frame:87   pts:348000  pts_time:43.5
+lavfi.astats.Overall.RMS_level=-54.888885
+frame:88   pts:352000  pts_time:44
+lavfi.astats.Overall.RMS_level=-54.460685
+frame:89   pts:356000  pts_time:44.5
+lavfi.astats.Overall.RMS_level=-55.889723
+frame:90   pts:360000  pts_time:45
+lavfi.astats.Overall.RMS_level=-55.152650
+frame:91   pts:364000  pts_time:45.5
+lavfi.astats.Overall.RMS_level=-55.701503
+frame:92   pts:368000  pts_time:46
+lavfi.astats.Overall.RMS_level=-55.363436
+frame:93   pts:372000  pts_time:46.5
+lavfi.astats.Overall.RMS_level=-55.521314
+frame:94   pts:376000  pts_time:47
+lavfi.astats.Overall.RMS_level=-55.722453
+frame:95   pts:380000  pts_time:47.5
+lavfi.astats.Overall.RMS_level=-55.690801
+frame:96   pts:384000  pts_time:48
+lavfi.astats.Overall.RMS_level=-55.303506
+frame:97   pts:388000  pts_time:48.5
+lavfi.astats.Overall.RMS_level=-55.744579
+frame:98   pts:392000  pts_time:49
+lavfi.astats.Overall.RMS_level=-55.582388
+frame:99   pts:396000  pts_time:49.5
+lavfi.astats.Overall.RMS_level=-54.958309
+frame:100  pts:400000  pts_time:50
+lavfi.astats.Overall.RMS_level=-55.537399
+frame:101  pts:404000  pts_time:50.5
+lavfi.astats.Overall.RMS_level=-54.886094
+frame:102  pts:408000  pts_time:51
+lavfi.astats.Overall.RMS_level=-55.189929
+frame:103  pts:412000  pts_time:51.5
+lavfi.astats.Overall.RMS_level=-55.232774
+frame:104  pts:416000  pts_time:52
+lavfi.astats.Overall.RMS_level=-55.515325
+frame:105  pts:420000  pts_time:52.5
+lavfi.astats.Overall.RMS_level=-54.716934
+frame:106  pts:424000  pts_time:53
+lavfi.astats.Overall.RMS_level=-55.061507
+frame:107  pts:428000  pts_time:53.5
+lavfi.astats.Overall.RMS_level=-55.011170
+frame:108  pts:432000  pts_time:54
+lavfi.astats.Overall.RMS_level=-55.716463
+frame:109  pts:436000  pts_time:54.5
+lavfi.astats.Overall.RMS_level=-55.359356
+frame:110  pts:440000  pts_time:55
+lavfi.astats.Overall.RMS_level=-55.287019
+frame:111  pts:444000  pts_time:55.5
+lavfi.astats.Overall.RMS_level=-55.784339
+frame:112  pts:448000  pts_time:56
+lavfi.astats.Overall.RMS_level=-55.283923
+frame:113  pts:452000  pts_time:56.5
+lavfi.astats.Overall.RMS_level=-55.512720
+frame:114  pts:456000  pts_time:57
+lavfi.astats.Overall.RMS_level=-55.266206
+frame:115  pts:460000  pts_time:57.5
+lavfi.astats.Overall.RMS_level=-55.555852
+frame:116  pts:464000  pts_time:58
+lavfi.astats.Overall.RMS_level=-55.788616
+frame:117  pts:468000  pts_time:58.5
+lavfi.astats.Overall.RMS_level=-55.222311
+frame:118  pts:472000  pts_time:59
+lavfi.astats.Overall.RMS_level=-55.884730
+frame:119  pts:476000  pts_time:59.5
+lavfi.astats.Overall.RMS_level=-55.366264
+frame:120  pts:480000  pts_time:60
+lavfi.astats.Overall.RMS_level=-55.294425
+frame:121  pts:484000  pts_time:60.5
+lavfi.astats.Overall.RMS_level=-55.075152
+frame:122  pts:488000  pts_time:61
+lavfi.astats.Overall.RMS_level=-55.598064
+frame:123  pts:492000  pts_time:61.5
+lavfi.astats.Overall.RMS_level=-55.289063
+frame:124  pts:496000  pts_time:62
+lavfi.astats.Overall.RMS_level=-54.934745
+frame:125  pts:500000  pts_time:62.5
+lavfi.astats.Overall.RMS_level=-55.220890
+frame:126  pts:504000  pts_time:63
+lavfi.astats.Overall.RMS_level=-55.707854
+frame:127  pts:508000  pts_time:63.5
+lavfi.astats.Overall.RMS_level=-55.190296
+frame:128  pts:512000  pts_time:64
+lavfi.astats.Overall.RMS_level=-55.288938
+frame:129  pts:516000  pts_time:64.5
+lavfi.astats.Overall.RMS_level=-55.494848
+frame:130  pts:520000  pts_time:65
+lavfi.astats.Overall.RMS_level=-55.156072
+frame:131  pts:524000  pts_time:65.5
+lavfi.astats.Overall.RMS_level=-55.805977
+frame:132  pts:528000  pts_time:66
+lavfi.astats.Overall.RMS_level=-55.374324
+frame:133  pts:532000  pts_time:66.5
+lavfi.astats.Overall.RMS_level=-55.654484
+frame:134  pts:536000  pts_time:67
+lavfi.astats.Overall.RMS_level=-55.486096
+frame:135  pts:540000  pts_time:67.5
+lavfi.astats.Overall.RMS_level=-55.689555
+frame:136  pts:544000  pts_time:68
+lavfi.astats.Overall.RMS_level=-55.473098
+frame:137  pts:548000  pts_time:68.5
+lavfi.astats.Overall.RMS_level=-55.583112
+frame:138  pts:552000  pts_time:69
+lavfi.astats.Overall.RMS_level=-55.759562
+frame:139  pts:556000  pts_time:69.5
+lavfi.astats.Overall.RMS_level=-55.014429
+frame:140  pts:560000  pts_time:70
+lavfi.astats.Overall.RMS_level=-55.681345
+frame:141  pts:564000  pts_time:70.5
+lavfi.astats.Overall.RMS_level=-55.001753
+frame:142  pts:568000  pts_time:71
+lavfi.astats.Overall.RMS_level=-55.131450
+frame:143  pts:572000  pts_time:71.5
+lavfi.astats.Overall.RMS_level=-55.685619
+frame:144  pts:576000  pts_time:72
+lavfi.astats.Overall.RMS_level=-55.908530
+frame:145  pts:580000  pts_time:72.5
+lavfi.astats.Overall.RMS_level=-54.866471
+frame:146  pts:584000  pts_time:73
+lavfi.astats.Overall.RMS_level=-55.110981
+frame:147  pts:588000  pts_time:73.5
+lavfi.astats.Overall.RMS_level=-55.841269
+frame:148  pts:592000  pts_time:74
+lavfi.astats.Overall.RMS_level=-55.043827
+frame:149  pts:596000  pts_time:74.5
+lavfi.astats.Overall.RMS_level=-55.703029
+frame:150  pts:600000  pts_time:75
+lavfi.astats.Overall.RMS_level=-55.638000
+frame:151  pts:604000  pts_time:75.5
+lavfi.astats.Overall.RMS_level=-55.337042
+frame:152  pts:608000  pts_time:76
+lavfi.astats.Overall.RMS_level=-55.213987
+frame:153  pts:612000  pts_time:76.5
+lavfi.astats.Overall.RMS_level=-55.565147
+frame:154  pts:616000  pts_time:77
+lavfi.astats.Overall.RMS_level=-55.404108
+frame:155  pts:620000  pts_time:77.5
+lavfi.astats.Overall.RMS_level=-55.533668
+frame:156  pts:624000  pts_time:78
+lavfi.astats.Overall.RMS_level=-55.287811
+frame:157  pts:628000  pts_time:78.5
+lavfi.astats.Overall.RMS_level=-55.402220
+frame:158  pts:632000  pts_time:79
+lavfi.astats.Overall.RMS_level=-55.331225
+frame:159  pts:636000  pts_time:79.5
+lavfi.astats.Overall.RMS_level=-55.739483
+frame:160  pts:640000  pts_time:80
+lavfi.astats.Overall.RMS_level=-55.398301
+frame:161  pts:644000  pts_time:80.5
+lavfi.astats.Overall.RMS_level=-56.203731
+frame:162  pts:648000  pts_time:81
+lavfi.astats.Overall.RMS_level=-54.968503
+frame:163  pts:652000  pts_time:81.5
+lavfi.astats.Overall.RMS_level=-55.696932
+frame:164  pts:656000  pts_time:82
+lavfi.astats.Overall.RMS_level=-55.442726
+frame:165  pts:660000  pts_time:82.5
+lavfi.astats.Overall.RMS_level=-55.339163
+frame:166  pts:664000  pts_time:83
+lavfi.astats.Overall.RMS_level=-56.098561
+frame:167  pts:668000  pts_time:83.5
+lavfi.astats.Overall.RMS_level=-55.139323
+frame:168  pts:672000  pts_time:84
+lavfi.astats.Overall.RMS_level=-55.700529
+frame:169  pts:676000  pts_time:84.5
+lavfi.astats.Overall.RMS_level=-55.714661
+frame:170  pts:680000  pts_time:85
+lavfi.astats.Overall.RMS_level=-54.967786
+frame:171  pts:684000  pts_time:85.5
+lavfi.astats.Overall.RMS_level=-55.358250
+frame:172  pts:688000  pts_time:86
+lavfi.astats.Overall.RMS_level=-54.857829
+frame:173  pts:692000  pts_time:86.5
+lavfi.astats.Overall.RMS_level=-55.075162
+frame:174  pts:696000  pts_time:87
+lavfi.astats.Overall.RMS_level=-55.278379
+frame:175  pts:700000  pts_time:87.5
+lavfi.astats.Overall.RMS_level=-55.109620
+frame:176  pts:704000  pts_time:88
+lavfi.astats.Overall.RMS_level=-55.305860
+frame:177  pts:708000  pts_time:88.5
+lavfi.astats.Overall.RMS_level=-55.343935
+frame:178  pts:712000  pts_time:89
+lavfi.astats.Overall.RMS_level=-55.606296
+frame:179  pts:716000  pts_time:89.5
+lavfi.astats.Overall.RMS_level=-55.482857
+frame:180  pts:720000  pts_time:90
+lavfi.astats.Overall.RMS_level=-55.404084
+frame:181  pts:724000  pts_time:90.5
+lavfi.astats.Overall.RMS_level=-55.721820
+frame:182  pts:728000  pts_time:91
+lavfi.astats.Overall.RMS_level=-55.177570
+frame:183  pts:732000  pts_time:91.5
+lavfi.astats.Overall.RMS_level=-55.641985
+frame:184  pts:736000  pts_time:92
+lavfi.astats.Overall.RMS_level=-55.029665
+frame:185  pts:740000  pts_time:92.5
+lavfi.astats.Overall.RMS_level=-55.475918
+frame:186  pts:744000  pts_time:93
+lavfi.astats.Overall.RMS_level=-55.631330
+frame:187  pts:748000  pts_time:93.5
+lavfi.astats.Overall.RMS_level=-54.794108
+frame:188  pts:752000  pts_time:94
+lavfi.astats.Overall.RMS_level=-55.163881
+frame:189  pts:756000  pts_time:94.5
+lavfi.astats.Overall.RMS_level=-55.352871
+frame:190  pts:760000  pts_time:95
+lavfi.astats.Overall.RMS_level=-55.183810
+frame:191  pts:764000  pts_time:95.5
+lavfi.astats.Overall.RMS_level=-55.357587
+frame:192  pts:768000  pts_time:96
+lavfi.astats.Overall.RMS_level=-55.171242
+frame:193  pts:772000  pts_time:96.5
+lavfi.astats.Overall.RMS_level=-55.181832
+frame:194  pts:776000  pts_time:97
+lavfi.astats.Overall.RMS_level=-55.223132
+frame:195  pts:780000  pts_time:97.5
+lavfi.astats.Overall.RMS_level=-55.888618
+frame:196  pts:784000  pts_time:98
+lavfi.astats.Overall.RMS_level=-54.797729
+frame:197  pts:788000  pts_time:98.5
+lavfi.astats.Overall.RMS_level=-54.995479
+frame:198  pts:792000  pts_time:99
+lavfi.astats.Overall.RMS_level=-55.291439
+frame:199  pts:796000  pts_time:99.5
+lavfi.astats.Overall.RMS_level=-55.603554
+frame:200  pts:800000  pts_time:100
+lavfi.astats.Overall.RMS_level=-55.539722
+frame:201  pts:804000  pts_time:100.5
+lavfi.astats.Overall.RMS_level=-55.545153
+frame:202  pts:808000  pts_time:101
+lavfi.astats.Overall.RMS_level=-55.453227
+frame:203  pts:812000  pts_time:101.5
+lavfi.astats.Overall.RMS_level=-55.059408
+frame:204  pts:816000  pts_time:102
+lavfi.astats.Overall.RMS_level=-55.619991
+frame:205  pts:820000  pts_time:102.5
+lavfi.astats.Overall.RMS_level=-55.300026
+frame:206  pts:824000  pts_time:103
+lavfi.astats.Overall.RMS_level=-55.097766
+frame:207  pts:828000  pts_time:103.5
+lavfi.astats.Overall.RMS_level=-55.360620
+frame:208  pts:832000  pts_time:104
+lavfi.astats.Overall.RMS_level=-55.808787
+frame:209  pts:836000  pts_time:104.5
+lavfi.astats.Overall.RMS_level=-55.204579
+frame:210  pts:840000  pts_time:105
+lavfi.astats.Overall.RMS_level=-55.421983
+frame:211  pts:844000  pts_time:105.5
+lavfi.astats.Overall.RMS_level=-55.076242
+frame:212  pts:848000  pts_time:106
+lavfi.astats.Overall.RMS_level=-55.164603
+frame:213  pts:852000  pts_time:106.5
+lavfi.astats.Overall.RMS_level=-55.475144
+frame:214  pts:856000  pts_time:107
+lavfi.astats.Overall.RMS_level=-55.715579
+frame:215  pts:860000  pts_time:107.5
+lavfi.astats.Overall.RMS_level=-55.106743
+frame:216  pts:864000  pts_time:108
+lavfi.astats.Overall.RMS_level=-54.786487
+frame:217  pts:868000  pts_time:108.5
+lavfi.astats.Overall.RMS_level=-54.913354
+frame:218  pts:872000  pts_time:109
+lavfi.astats.Overall.RMS_level=-55.562215
+frame:219  pts:876000  pts_time:109.5
+lavfi.astats.Overall.RMS_level=-54.731847
+frame:220  pts:880000  pts_time:110
+lavfi.astats.Overall.RMS_level=-55.594323
+frame:221  pts:884000  pts_time:110.5
+lavfi.astats.Overall.RMS_level=-55.252947
+frame:222  pts:888000  pts_time:111
+lavfi.astats.Overall.RMS_level=-55.442655
+frame:223  pts:892000  pts_time:111.5
+lavfi.astats.Overall.RMS_level=-55.701277
+frame:224  pts:896000  pts_time:112
+lavfi.astats.Overall.RMS_level=-54.656243
+frame:225  pts:900000  pts_time:112.5
+lavfi.astats.Overall.RMS_level=-55.714693
+frame:226  pts:904000  pts_time:113
+lavfi.astats.Overall.RMS_level=-55.243713
+frame:227  pts:908000  pts_time:113.5
+lavfi.astats.Overall.RMS_level=-56.228210
+frame:228  pts:912000  pts_time:114
+lavfi.astats.Overall.RMS_level=-55.493516
+frame:229  pts:916000  pts_time:114.5
+lavfi.astats.Overall.RMS_level=-55.325201
+frame:230  pts:920000  pts_time:115
+lavfi.astats.Overall.RMS_level=-55.088688
+frame:231  pts:924000  pts_time:115.5
+lavfi.astats.Overall.RMS_level=-55.625296
+frame:232  pts:928000  pts_time:116
+lavfi.astats.Overall.RMS_level=-55.026523
+frame:233  pts:932000  pts_time:116.5
+lavfi.astats.Overall.RMS_level=-55.392345
+frame:234  pts:936000  pts_time:117
+lavfi.astats.Overall.RMS_level=-55.269145
+frame:235  pts:940000  pts_time:117.5
+lavfi.astats.Overall.RMS_level=-54.847487
+frame:236  pts:944000  pts_time:118
+lavfi.astats.Overall.RMS_level=-55.182585
+frame:237  pts:948000  pts_time:118.5
+lavfi.astats.Overall.RMS_level=-55.859450
+frame:238  pts:952000  pts_time:119
+lavfi.astats.Overall.RMS_level=-55.178788
+frame:239  pts:956000  pts_time:119.5
+lavfi.astats.Overall.RMS_level=-55.485877
+frame:240  pts:960000  pts_time:120
+lavfi.astats.Overall.RMS_level=-46.540243
+frame:241  pts:964000  pts_time:120.5
+lavfi.astats.Overall.RMS_level=-46.856243
+frame:242  pts:968000  pts_time:121
+lavfi.astats.Overall.RMS_level=-46.800569
+frame:243  pts:972000  pts_time:121.5
+lavfi.astats.Overall.RMS_level=-45.918397
+frame:244  pts:976000  pts_time:122
+lavfi.astats.Overall.RMS_level=-45.566765
+frame:245  pts:980000  pts_time:122.5
+lavfi.astats.Overall.RMS_level=-44.466890
+frame:246  pts:984000  pts_time:123
+lavfi.astats.Overall.RMS_level=-45.214076
+frame:247  pts:988000  pts_time:123.5
+lavfi.astats.Overall.RMS_level=-44.168733
+frame:248  pts:992000  pts_time:124
+lavfi.astats.Overall.RMS_level=-44.110444
+frame:249  pts:996000  pts_time:124.5
+lavfi.astats.Overall.RMS_level=-43.318690
+frame:250  pts:1000000 pts_time:125
+lavfi.astats.Overall.RMS_level=-43.337557
+frame:251  pts:1004000 pts_time:125.5
+lavfi.astats.Overall.RMS_level=-42.909015
+frame:252  pts:1008000 pts_time:126
+lavfi.astats.Overall.RMS_level=-42.773669
+frame:253  pts:1012000 pts_time:126.5
+lavfi.astats.Overall.RMS_level=-43.297917
+frame:254  pts:1016000 pts_time:127
+lavfi.astats.Overall.RMS_level=-41.986048
+frame:255  pts:1020000 pts_time:127.5
+lavfi.astats.Overall.RMS_level=-42.019433
+frame:256  pts:1024000 pts_time:128
+lavfi.astats.Overall.RMS_level=-42.349677
+frame:257  pts:1028000 pts_time:128.5
+lavfi.astats.Overall.RMS_level=-41.856452
+frame:258  pts:1032000 pts_time:129
+lavfi.astats.Overall.RMS_level=-29.097559
+frame:259  pts:1036000 pts_time:129.5
+lavfi.astats.Overall.RMS_level=-29.065708
+frame:260  pts:1040000 pts_time:130
+lavfi.astats.Overall.RMS_level=-29.259240
+frame:261  pts:1044000 pts_time:130.5
+lavfi.astats.Overall.RMS_level=-29.109877
+frame:262  pts:1048000 pts_time:131
+lavfi.astats.Overall.RMS_level=-53.506146
+frame:263  pts:1052000 pts_time:131.5
+lavfi.astats.Overall.RMS_level=-55.191335
+frame:264  pts:1056000 pts_time:132
+lavfi.astats.Overall.RMS_level=-55.168756
+frame:265  pts:1060000 pts_time:132.5
+lavfi.astats.Overall.RMS_level=-55.279322
+frame:266  pts:1064000 pts_time:133
+lavfi.astats.Overall.RMS_level=-55.174172
+frame:267  pts:1068000 pts_time:133.5
+lavfi.astats.Overall.RMS_level=-55.503151
+frame:268  pts:1072000 pts_time:134
+lavfi.astats.Overall.RMS_level=-54.916856
+frame:269  pts:1076000 pts_time:134.5
+lavfi.astats.Overall.RMS_level=-55.781226
+frame:270  pts:1080000 pts_time:135
+lavfi.astats.Overall.RMS_level=-54.870148
+frame:271  pts:1084000 pts_time:135.5
+lavfi.astats.Overall.RMS_level=-54.945830
+frame:272  pts:1088000 pts_time:136
+lavfi.astats.Overall.RMS_level=-55.267398
+frame:273  pts:1092000 pts_time:136.5
+lavfi.astats.Overall.RMS_level=-55.333121
+frame:274  pts:1096000 pts_time:137
+lavfi.astats.Overall.RMS_level=-55.128450
+frame:275  pts:1100000 pts_time:137.5
+lavfi.astats.Overall.RMS_level=-54.877605
+frame:276  pts:1104000 pts_time:138
+lavfi.astats.Overall.RMS_level=-54.913828
+frame:277  pts:1108000 pts_time:138.5
+lavfi.astats.Overall.RMS_level=-54.917690
+frame:278  pts:1112000 pts_time:139
+lavfi.astats.Overall.RMS_level=-55.290143
+frame:279  pts:1116000 pts_time:139.5
+lavfi.astats.Overall.RMS_level=-55.290448
+frame:280  pts:1120000 pts_time:140
+lavfi.astats.Overall.RMS_level=-55.718126
+frame:281  pts:1124000 pts_time:140.5
+lavfi.astats.Overall.RMS_level=-55.386825
+frame:282  pts:1128000 pts_time:141
+lavfi.astats.Overall.RMS_level=-55.580739
+frame:283  pts:1132000 pts_time:141.5
+lavfi.astats.Overall.RMS_level=-55.722144
+frame:284  pts:1136000 pts_time:142
+lavfi.astats.Overall.RMS_level=-55.466584
+frame:285  pts:1140000 pts_time:142.5
+lavfi.astats.Overall.RMS_level=-55.458445
+frame:286  pts:1144000 pts_time:143
+lavfi.astats.Overall.RMS_level=-55.566966
+frame:287  pts:1148000 pts_time:143.5
+lavfi.astats.Overall.RMS_level=-54.981505
+frame:288  pts:1152000 pts_time:144
+lavfi.astats.Overall.RMS_level=-55.581804
+frame:289  pts:1156000 pts_time:144.5
+lavfi.astats.Overall.RMS_level=-55.761073
+frame:290  pts:1160000 pts_time:145
+lavfi.astats.Overall.RMS_level=-55.597294
+frame:291  pts:1164000 pts_time:145.5
+lavfi.astats.Overall.RMS_level=-55.179361
+frame:292  pts:1168000 pts_time:146
+lavfi.astats.Overall.RMS_level=-55.575383
+frame:293  pts:1172000 pts_time:146.5
+lavfi.astats.Overall.RMS_level=-55.256219
+frame:294  pts:1176000 pts_time:147
+lavfi.astats.Overall.RMS_level=-55.634713
+frame:295  pts:1180000 pts_time:147.5
+lavfi.astats.Overall.RMS_level=-55.398384
+frame:296  pts:1184000 pts_time:148
+lavfi.astats.Overall.RMS_level=-55.395019
+frame:297  pts:1188000 pts_time:148.5
+lavfi.astats.Overall.RMS_level=-55.632527
+frame:298  pts:1192000 pts_time:149
+lavfi.astats.Overall.RMS_level=-55.559767
+frame:299  pts:1196000 pts_time:149.5
+lavfi.astats.Overall.RMS_level=-55.598033
+frame:300  pts:1200000 pts_time:150
+lavfi.astats.Overall.RMS_level=-55.562255
+frame:301  pts:1204000 pts_time:150.5
+lavfi.astats.Overall.RMS_level=-55.311429
+frame:302  pts:1208000 pts_time:151
+lavfi.astats.Overall.RMS_level=-55.381213
+frame:303  pts:1212000 pts_time:151.5
+lavfi.astats.Overall.RMS_level=-55.437558
+frame:304  pts:1216000 pts_time:152
+lavfi.astats.Overall.RMS_level=-55.465764
+frame:305  pts:1220000 pts_time:152.5
+lavfi.astats.Overall.RMS_level=-55.269013
+frame:306  pts:1224000 pts_time:153
+lavfi.astats.Overall.RMS_level=-55.276293
+frame:307  pts:1228000 pts_time:153.5
+lavfi.astats.Overall.RMS_level=-55.135038
+frame:308  pts:1232000 pts_time:154
+lavfi.astats.Overall.RMS_level=-54.932920
+frame:309  pts:1236000 pts_time:154.5
+lavfi.astats.Overall.RMS_level=-55.379950
+frame:310  pts:1240000 pts_time:155
+lavfi.astats.Overall.RMS_level=-55.769537
+frame:311  pts:1244000 pts_time:155.5
+lavfi.astats.Overall.RMS_level=-55.139204
+frame:312  pts:1248000 pts_time:156
+lavfi.astats.Overall.RMS_level=-54.973571
+frame:313  pts:1252000 pts_time:156.5
+lavfi.astats.Overall.RMS_level=-55.897149
+frame:314  pts:1256000 pts_time:157
+lavfi.astats.Overall.RMS_level=-55.539593
+frame:315  pts:1260000 pts_time:157.5
+lavfi.astats.Overall.RMS_level=-55.596576
+frame:316  pts:1264000 pts_time:158
+lavfi.astats.Overall.RMS_level=-55.160396
+frame:317  pts:1268000 pts_time:158.5
+lavfi.astats.Overall.RMS_level=-55.615544
+frame:318  pts:1272000 pts_time:159
+lavfi.astats.Overall.RMS_level=-55.454538
+frame:319  pts:1276000 pts_time:159.5
+lavfi.astats.Overall.RMS_level=-55.042103
+frame:320  pts:1280000 pts_time:160
+lavfi.astats.Overall.RMS_level=-56.390745
+frame:321  pts:1284000 pts_time:160.5
+lavfi.astats.Overall.RMS_level=-55.541880
+frame:322  pts:1288000 pts_time:161
+lavfi.astats.Overall.RMS_level=-55.422937
+frame:323  pts:1292000 pts_time:161.5
+lavfi.astats.Overall.RMS_level=-55.310231
+frame:324  pts:1296000 pts_time:162
+lavfi.astats.Overall.RMS_level=-55.482233
+frame:325  pts:1300000 pts_time:162.5
+lavfi.astats.Overall.RMS_level=-55.540723
+frame:326  pts:1304000 pts_time:163
+lavfi.astats.Overall.RMS_level=-55.132612
+frame:327  pts:1308000 pts_time:163.5
+lavfi.astats.Overall.RMS_level=-55.394049
+frame:328  pts:1312000 pts_time:164
+lavfi.astats.Overall.RMS_level=-55.575220
+frame:329  pts:1316000 pts_time:164.5
+lavfi.astats.Overall.RMS_level=-55.404358
+frame:330  pts:1320000 pts_time:165
+lavfi.astats.Overall.RMS_level=-55.523527
+frame:331  pts:1324000 pts_time:165.5
+lavfi.astats.Overall.RMS_level=-55.734071
+frame:332  pts:1328000 pts_time:166
+lavfi.astats.Overall.RMS_level=-55.049996
+frame:333  pts:1332000 pts_time:166.5
+lavfi.astats.Overall.RMS_level=-55.397186
+frame:334  pts:1336000 pts_time:167
+lavfi.astats.Overall.RMS_level=-54.680192
+frame:335  pts:1340000 pts_time:167.5
+lavfi.astats.Overall.RMS_level=-55.589011
+frame:336  pts:1344000 pts_time:168
+lavfi.astats.Overall.RMS_level=-55.559137
+frame:337  pts:1348000 pts_time:168.5
+lavfi.astats.Overall.RMS_level=-55.025475
+frame:338  pts:1352000 pts_time:169
+lavfi.astats.Overall.RMS_level=-55.957947
+frame:339  pts:1356000 pts_time:169.5
+lavfi.astats.Overall.RMS_level=-55.195174
+frame:340  pts:1360000 pts_time:170
+lavfi.astats.Overall.RMS_level=-55.299562
+frame:341  pts:1364000 pts_time:170.5
+lavfi.astats.Overall.RMS_level=-55.397887
+frame:342  pts:1368000 pts_time:171
+lavfi.astats.Overall.RMS_level=-55.039670
+frame:343  pts:1372000 pts_time:171.5
+lavfi.astats.Overall.RMS_level=-55.548427
+frame:344  pts:1376000 pts_time:172
+lavfi.astats.Overall.RMS_level=-55.621665
+frame:345  pts:1380000 pts_time:172.5
+lavfi.astats.Overall.RMS_level=-55.066886
+frame:346  pts:1384000 pts_time:173
+lavfi.astats.Overall.RMS_level=-55.080378
+frame:347  pts:1388000 pts_time:173.5
+lavfi.astats.Overall.RMS_level=-55.399158
+frame:348  pts:1392000 pts_time:174
+lavfi.astats.Overall.RMS_level=-55.100284
+frame:349  pts:1396000 pts_time:174.5
+lavfi.astats.Overall.RMS_level=-55.782405
+frame:350  pts:1400000 pts_time:175
+lavfi.astats.Overall.RMS_level=-55.311319
+frame:351  pts:1404000 pts_time:175.5
+lavfi.astats.Overall.RMS_level=-55.343167
+frame:352  pts:1408000 pts_time:176
+lavfi.astats.Overall.RMS_level=-55.650228
+frame:353  pts:1412000 pts_time:176.5
+lavfi.astats.Overall.RMS_level=-55.531304
+frame:354  pts:1416000 pts_time:177
+lavfi.astats.Overall.RMS_level=-54.967928
+frame:355  pts:1420000 pts_time:177.5
+lavfi.astats.Overall.RMS_level=-54.892571
+frame:356  pts:1424000 pts_time:178
+lavfi.astats.Overall.RMS_level=-55.282358
+frame:357  pts:1428000 pts_time:178.5
+lavfi.astats.Overall.RMS_level=-55.485204
+frame:358  pts:1432000 pts_time:179
+lavfi.astats.Overall.RMS_level=-55.446453
+frame:359  pts:1436000 pts_time:179.5
+lavfi.astats.Overall.RMS_level=-55.179613
+frame:360  pts:1440000 pts_time:180
+lavfi.astats.Overall.RMS_level=-55.091251
+frame:361  pts:1444000 pts_time:180.5
+lavfi.astats.Overall.RMS_level=-55.055418
+frame:362  pts:1448000 pts_time:181
+lavfi.astats.Overall.RMS_level=-55.299791
+frame:363  pts:1452000 pts_time:181.5
+lavfi.astats.Overall.RMS_level=-55.488956
+frame:364  pts:1456000 pts_time:182
+lavfi.astats.Overall.RMS_level=-55.977397
+frame:365  pts:1460000 pts_time:182.5
+lavfi.astats.Overall.RMS_level=-55.496720
+frame:366  pts:1464000 pts_time:183
+lavfi.astats.Overall.RMS_level=-55.646489
+frame:367  pts:1468000 pts_time:183.5
+lavfi.astats.Overall.RMS_level=-55.463795
+frame:368  pts:1472000 pts_time:184
+lavfi.astats.Overall.RMS_level=-55.698715
+frame:369  pts:1476000 pts_time:184.5
+lavfi.astats.Overall.RMS_level=-54.973034
+frame:370  pts:1480000 pts_time:185
+lavfi.astats.Overall.RMS_level=-55.184281
+frame:371  pts:1484000 pts_time:185.5
+lavfi.astats.Overall.RMS_level=-55.427486
+frame:372  pts:1488000 pts_time:186
+lavfi.astats.Overall.RMS_level=-54.986883
+frame:373  pts:1492000 pts_time:186.5
+lavfi.astats.Overall.RMS_level=-55.567516
+frame:374  pts:1496000 pts_time:187
+lavfi.astats.Overall.RMS_level=-55.077049
+frame:375  pts:1500000 pts_time:187.5
+lavfi.astats.Overall.RMS_level=-54.928582
+frame:376  pts:1504000 pts_time:188
+lavfi.astats.Overall.RMS_level=-55.671394
+frame:377  pts:1508000 pts_time:188.5
+lavfi.astats.Overall.RMS_level=-55.682762
+frame:378  pts:1512000 pts_time:189
+lavfi.astats.Overall.RMS_level=-55.013006
+frame:379  pts:1516000 pts_time:189.5
+lavfi.astats.Overall.RMS_level=-55.863123
+frame:380  pts:1520000 pts_time:190
+lavfi.astats.Overall.RMS_level=-55.714074
+frame:381  pts:1524000 pts_time:190.5
+lavfi.astats.Overall.RMS_level=-56.226151
+frame:382  pts:1528000 pts_time:191
+lavfi.astats.Overall.RMS_level=-55.545066
+frame:383  pts:1532000 pts_time:191.5
+lavfi.astats.Overall.RMS_level=-55.283508
+frame:384  pts:1536000 pts_time:192
+lavfi.astats.Overall.RMS_level=-55.051436
+frame:385  pts:1540000 pts_time:192.5
+lavfi.astats.Overall.RMS_level=-54.697163
+frame:386  pts:1544000 pts_time:193
+lavfi.astats.Overall.RMS_level=-55.229184
+frame:387  pts:1548000 pts_time:193.5
+lavfi.astats.Overall.RMS_level=-55.744695
+frame:388  pts:1552000 pts_time:194
+lavfi.astats.Overall.RMS_level=-55.577939
+frame:389  pts:1556000 pts_time:194.5
+lavfi.astats.Overall.RMS_level=-55.161620
+frame:390  pts:1560000 pts_time:195
+lavfi.astats.Overall.RMS_level=-54.782996
+frame:391  pts:1564000 pts_time:195.5
+lavfi.astats.Overall.RMS_level=-54.605866
+frame:392  pts:1568000 pts_time:196
+lavfi.astats.Overall.RMS_level=-55.366575
+frame:393  pts:1572000 pts_time:196.5
+lavfi.astats.Overall.RMS_level=-55.277754
+frame:394  pts:1576000 pts_time:197
+lavfi.astats.Overall.RMS_level=-55.573444
+frame:395  pts:1580000 pts_time:197.5
+lavfi.astats.Overall.RMS_level=-54.900707
+frame:396  pts:1584000 pts_time:198
+lavfi.astats.Overall.RMS_level=-55.397986
+frame:397  pts:1588000 pts_time:198.5
+lavfi.astats.Overall.RMS_level=-55.179337
+frame:398  pts:1592000 pts_time:199
+lavfi.astats.Overall.RMS_level=-55.213562
+frame:399  pts:1596000 pts_time:199.5
+lavfi.astats.Overall.RMS_level=-55.133044
+frame:400  pts:1600000 pts_time:200
+lavfi.astats.Overall.RMS_level=-55.466034
+frame:401  pts:1604000 pts_time:200.5
+lavfi.astats.Overall.RMS_level=-55.262980
+frame:402  pts:1608000 pts_time:201
+lavfi.astats.Overall.RMS_level=-55.199407
+frame:403  pts:1612000 pts_time:201.5
+lavfi.astats.Overall.RMS_level=-55.372643
+frame:404  pts:1616000 pts_time:202
+lavfi.astats.Overall.RMS_level=-55.085684
+frame:405  pts:1620000 pts_time:202.5
+lavfi.astats.Overall.RMS_level=-55.400149
+frame:406  pts:1624000 pts_time:203
+lavfi.astats.Overall.RMS_level=-55.115268
+frame:407  pts:1628000 pts_time:203.5
+lavfi.astats.Overall.RMS_level=-55.148358
+frame:408  pts:1632000 pts_time:204
+lavfi.astats.Overall.RMS_level=-55.446828
+frame:409  pts:1636000 pts_time:204.5
+lavfi.astats.Overall.RMS_level=-55.187052
+frame:410  pts:1640000 pts_time:205
+lavfi.astats.Overall.RMS_level=-55.635400
+frame:411  pts:1644000 pts_time:205.5
+lavfi.astats.Overall.RMS_level=-55.231781
+frame:412  pts:1648000 pts_time:206
+lavfi.astats.Overall.RMS_level=-55.259955
+frame:413  pts:1652000 pts_time:206.5
+lavfi.astats.Overall.RMS_level=-55.466375
+frame:414  pts:1656000 pts_time:207
+lavfi.astats.Overall.RMS_level=-55.565786
+frame:415  pts:1660000 pts_time:207.5
+lavfi.astats.Overall.RMS_level=-55.624745
+frame:416  pts:1664000 pts_time:208
+lavfi.astats.Overall.RMS_level=-54.958250
+frame:417  pts:1668000 pts_time:208.5
+lavfi.astats.Overall.RMS_level=-55.157403
+frame:418  pts:1672000 pts_time:209
+lavfi.astats.Overall.RMS_level=-55.807567
+frame:419  pts:1676000 pts_time:209.5
+lavfi.astats.Overall.RMS_level=-54.649865
+frame:420  pts:1680000 pts_time:210
+lavfi.astats.Overall.RMS_level=-55.431175
+frame:421  pts:1684000 pts_time:210.5
+lavfi.astats.Overall.RMS_level=-55.488722
+frame:422  pts:1688000 pts_time:211
+lavfi.astats.Overall.RMS_level=-55.652672
+frame:423  pts:1692000 pts_time:211.5
+lavfi.astats.Overall.RMS_level=-55.110791
+frame:424  pts:1696000 pts_time:212
+lavfi.astats.Overall.RMS_level=-55.637824
+frame:425  pts:1700000 pts_time:212.5
+lavfi.astats.Overall.RMS_level=-55.387475
+frame:426  pts:1704000 pts_time:213
+lavfi.astats.Overall.RMS_level=-55.924832
+frame:427  pts:1708000 pts_time:213.5
+lavfi.astats.Overall.RMS_level=-55.078614
+frame:428  pts:1712000 pts_time:214
+lavfi.astats.Overall.RMS_level=-55.073968
+frame:429  pts:1716000 pts_time:214.5
+lavfi.astats.Overall.RMS_level=-55.855729
+frame:430  pts:1720000 pts_time:215
+lavfi.astats.Overall.RMS_level=-55.534940
+frame:431  pts:1724000 pts_time:215.5
+lavfi.astats.Overall.RMS_level=-55.244875
+frame:432  pts:1728000 pts_time:216
+lavfi.astats.Overall.RMS_level=-55.032472
+frame:433  pts:1732000 pts_time:216.5
+lavfi.astats.Overall.RMS_level=-55.232093
+frame:434  pts:1736000 pts_time:217
+lavfi.astats.Overall.RMS_level=-54.871216
+frame:435  pts:1740000 pts_time:217.5
+lavfi.astats.Overall.RMS_level=-55.633807
+frame:436  pts:1744000 pts_time:218
+lavfi.astats.Overall.RMS_level=-55.569466
+frame:437  pts:1748000 pts_time:218.5
+lavfi.astats.Overall.RMS_level=-55.707086
+frame:438  pts:1752000 pts_time:219
+lavfi.astats.Overall.RMS_level=-55.763779
+frame:439  pts:1756000 pts_time:219.5
+lavfi.astats.Overall.RMS_level=-55.723868
+frame:440  pts:1760000 pts_time:220
+lavfi.astats.Overall.RMS_level=-55.432133
+frame:441  pts:1764000 pts_time:220.5
+lavfi.astats.Overall.RMS_level=-55.334666
+frame:442  pts:1768000 pts_time:221
+lavfi.astats.Overall.RMS_level=-55.624547
+frame:443  pts:1772000 pts_time:221.5
+lavfi.astats.Overall.RMS_level=-55.423062
+frame:444  pts:1776000 pts_time:222
+lavfi.astats.Overall.RMS_level=-55.759811
+frame:445  pts:1780000 pts_time:222.5
+lavfi.astats.Overall.RMS_level=-55.286391
+frame:446  pts:1784000 pts_time:223
+lavfi.astats.Overall.RMS_level=-55.546462
+frame:447  pts:1788000 pts_time:223.5
+lavfi.astats.Overall.RMS_level=-55.355682
+frame:448  pts:1792000 pts_time:224
+lavfi.astats.Overall.RMS_level=-55.801022
+frame:449  pts:1796000 pts_time:224.5
+lavfi.astats.Overall.RMS_level=-55.363369
+frame:450  pts:1800000 pts_time:225
+lavfi.astats.Overall.RMS_level=-55.265299
+frame:451  pts:1804000 pts_time:225.5
+lavfi.astats.Overall.RMS_level=-55.696562
+frame:452  pts:1808000 pts_time:226
+lavfi.astats.Overall.RMS_level=-55.709700
+frame:453  pts:1812000 pts_time:226.5
+lavfi.astats.Overall.RMS_level=-55.782195
+frame:454  pts:1816000 pts_time:227
+lavfi.astats.Overall.RMS_level=-55.763456
+frame:455  pts:1820000 pts_time:227.5
+lavfi.astats.Overall.RMS_level=-55.939242
+frame:456  pts:1824000 pts_time:228
+lavfi.astats.Overall.RMS_level=-55.562292
+frame:457  pts:1828000 pts_time:228.5
+lavfi.astats.Overall.RMS_level=-54.947152
+frame:458  pts:1832000 pts_time:229
+lavfi.astats.Overall.RMS_level=-55.776235
+frame:459  pts:1836000 pts_time:229.5
+lavfi.astats.Overall.RMS_level=-55.022303
+frame:460  pts:1840000 pts_time:230
+lavfi.astats.Overall.RMS_level=-54.816455
+frame:461  pts:1844000 pts_time:230.5
+lavfi.astats.Overall.RMS_level=-55.598247
+frame:462  pts:1848000 pts_time:231
+lavfi.astats.Overall.RMS_level=-55.118593
+frame:463  pts:1852000 pts_time:231.5
+lavfi.astats.Overall.RMS_level=-55.788715
+frame:464  pts:1856000 pts_time:232
+lavfi.astats.Overall.RMS_level=-55.446741
+frame:465  pts:1860000 pts_time:232.5
+lavfi.astats.Overall.RMS_level=-55.136132
+frame:466  pts:1864000 pts_time:233
+lavfi.astats.Overall.RMS_level=-54.749027
+frame:467  pts:1868000 pts_time:233.5
+lavfi.astats.Overall.RMS_level=-55.246995
+frame:468  pts:1872000 pts_time:234
+lavfi.astats.Overall.RMS_level=-55.476086
+frame:469  pts:1876000 pts_time:234.5
+lavfi.astats.Overall.RMS_level=-55.204929
+frame:470  pts:1880000 pts_time:235
+lavfi.astats.Overall.RMS_level=-55.041513
+frame:471  pts:1884000 pts_time:235.5
+lavfi.astats.Overall.RMS_level=-55.658380
+frame:472  pts:1888000 pts_time:236
+lavfi.astats.Overall.RMS_level=-55.330186
+frame:473  pts:1892000 pts_time:236.5
+lavfi.astats.Overall.RMS_level=-55.638990
+frame:474  pts:1896000 pts_time:237
+lavfi.astats.Overall.RMS_level=-55.671974
+frame:475  pts:1900000 pts_time:237.5
+lavfi.astats.Overall.RMS_level=-55.223032
+frame:476  pts:1904000 pts_time:238
+lavfi.astats.Overall.RMS_level=-55.487833
+frame:477  pts:1908000 pts_time:238.5
+lavfi.astats.Overall.RMS_level=-54.957696
+frame:478  pts:1912000 pts_time:239
+lavfi.astats.Overall.RMS_level=-55.667767
+frame:479  pts:1916000 pts_time:239.5
+lavfi.astats.Overall.RMS_level=-55.509383
