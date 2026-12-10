@@ -1174,7 +1174,8 @@ class App:
             self.status.set(f"{len(self.moments)} moments, {n} ticked.")
 
     def selected(self):
-        return [self.moments[int(i)] for i in self.tree.selection()]
+        return [self.moments[int(i)] for i in self.tree.selection()
+                if i.isdigit() and int(i) < len(self.moments)]
 
     def on_click(self, e):
         if self.tree.identify_region(e.x, e.y) == "cell" and self.tree.identify_column(e.x) == "#1":
@@ -1496,56 +1497,68 @@ class App:
         try:
             while True:
                 msg = self.q.get_nowait()
-                kind = msg[0]
-                if kind == "status":
-                    self.status.set(msg[1])
-                    self.log(msg[1])
-                elif kind == "log":
-                    self.log(msg[1])
-                elif kind == "progress":
-                    self.prog.configure(maximum=max(msg[2], 1), value=msg[1])
-                elif kind == "open_file":
-                    open_in_default_app(msg[1])
-                elif kind == "update_info":
-                    self.on_update_info(msg[1], msg[2])
-                elif kind == "update_token":
-                    self.on_update_token(*msg[1:])
-                elif kind == "update_done":
-                    self.on_update_done(msg[1])
-                elif kind == "update_fail":
-                    self.checking = False
-                    self.update_btn.configure(text="Check for updates", state="normal")
-                    if not msg[2]:
-                        messagebox.showerror("Update", f"Couldn't update: {msg[1]}")
-                elif kind == "candidates":
-                    self.prog.configure(value=self.prog["maximum"])
-                    self.candidates = msg[1]
-                    self.moments = []
-                    self.apply_filter()
-                elif kind == "built":
-                    _, out, n, d = msg
-                    self.status.set(f"Done: {n} clips, {fmt(d)} long.")
-                    self.log(f"Saved {out}")
-                    if messagebox.askyesno("Reel ready",
-                                           f"Your highlights reel is ready ({n} clips, {fmt(d)}).\n\n"
-                                           f"{out}\n\nOpen the folder?"):
-                        self.open_folder(out)
-                elif kind == "need_speech":
-                    self.offer_speech_install(msg[1])
-                elif kind == "installed":
-                    self.status.set("Speech recognition installed - click Find highlights again.")
-                    messagebox.showinfo("Highlight Studio",
-                                        "Speech recognition is installed.\n"
-                                        "Click 'Find highlights' again.")
-                elif kind == "error":
-                    self.status.set("Something went wrong - see the message.")
-                    self.log("ERROR: " + msg[1])
-                    messagebox.showerror("Highlight Studio", msg[1])
-                elif kind == "idle":
-                    self.set_busy(False)
+                try:
+                    self.handle(msg)
+                except Exception as e:   # never let one message stop the window updating
+                    self.log(f"ERROR handling {msg[0]}: {type(e).__name__}: {e}")
+                    if msg[0] in ("candidates", "built", "idle"):
+                        self.set_busy(False)
         except queue.Empty:
             pass
         self.root.after(100, self.poll)
+
+    def handle(self, msg):
+        kind = msg[0]
+        if kind == "status":
+            self.status.set(msg[1])
+            self.log(msg[1])
+        elif kind == "log":
+            self.log(msg[1])
+        elif kind == "progress":
+            self.prog.configure(maximum=max(msg[2], 1), value=msg[1])
+        elif kind == "open_file":
+            open_in_default_app(msg[1])
+        elif kind == "update_info":
+            self.on_update_info(msg[1], msg[2])
+        elif kind == "update_token":
+            self.on_update_token(*msg[1:])
+        elif kind == "update_done":
+            self.on_update_done(msg[1])
+        elif kind == "update_fail":
+            self.checking = False
+            self.update_btn.configure(text="Check for updates", state="normal")
+            if not msg[2]:
+                messagebox.showerror("Update", f"Couldn't update: {msg[1]}")
+        elif kind == "candidates":
+            self.prog.configure(value=self.prog["maximum"])
+            self.tree.selection_set(())       # the old rows are about to go
+            self.loaded_key = None
+            self.candidates = msg[1]
+            # a new search replaces the list, but moments you added by hand stay
+            self.moments = [m for m in self.moments if m.get("manual")
+                            or m.get("found") == "Added by you"]
+            self.apply_filter()
+        elif kind == "built":
+            _, out, n, d = msg
+            self.status.set(f"Done: {n} clips, {fmt(d)} long.")
+            self.log(f"Saved {out}")
+            if messagebox.askyesno("Reel ready",
+                                   f"Your highlights reel is ready ({n} clips, {fmt(d)}).\n\n"
+                                   f"{out}\n\nOpen the folder?"):
+                self.open_folder(out)
+        elif kind == "need_speech":
+            self.offer_speech_install(msg[1])
+        elif kind == "installed":
+            self.status.set("Speech recognition installed - click Find highlights again.")
+            messagebox.showinfo("Highlight Studio",
+                                "Speech recognition is installed.\n"
+                                "Click 'Find highlights' again.")
+        elif kind == "error":
+            self.status.set("Something went wrong - see the message.")
+            self.log("ERROR: " + msg[1])
+            messagebox.showerror("Highlight Studio", msg[1])
+        elif kind == "idle":
+            self.set_busy(False)
 
     def offer_speech_install(self, reason):
         py = console_python()
