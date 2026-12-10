@@ -31,7 +31,7 @@ If speech recognition ever goes missing, the app offers to install it for you.
 
 Click **Check for updates** (top right). The app also checks quietly once a day, and the button changes to **⬇ Update available** when there's something new. Updating downloads the latest version from this repository, keeps your `my_keywords.txt`, settings and saved highlights, keeps the replaced files in `previous_version\`, and restarts. If an update changes `Setup.bat`, it tells you to run it once.
 
-While the repository is private, the first check asks for a GitHub token (it opens the page): *Repository access → Only select repositories → HighlightStudio*, *Permissions → Contents → Read-only*. It's saved only on your PC, in `github_token.txt`. A public repository needs no token.
+The repository is public, so no sign-in is needed. (If it's ever made private, the app asks once for a read-only GitHub token: *Repository access → Only select repositories → HighlightStudio*, *Permissions → Contents → Read-only*, saved only on your PC in `github_token.txt`.)
 
 ## Using it
 

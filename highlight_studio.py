@@ -239,7 +239,20 @@ def read_text(path):
 
 
 def github(path, token, raw=False):
-    """Call the GitHub API. raw=True returns bytes (for the download)."""
+    """Call the GitHub API. raw=True returns bytes (for the download). A saved token that
+    GitHub refuses is retried without it, so a public repository always works."""
+    try:
+        return _github(path, token, raw)
+    except NeedToken:
+        if not token:
+            raise
+        try:
+            return _github(path, "", raw)
+        except NeedToken:
+            raise NeedToken("token rejected")
+
+
+def _github(path, token, raw=False):
     import urllib.error
     import urllib.request
     req = urllib.request.Request(
