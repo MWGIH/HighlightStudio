@@ -52,7 +52,7 @@ See [`README.txt`](README.txt) for the full guide and settings.
 
 The strongest reactions are placed first and each takes in the signals from 8 s before to 5 s after its loudest point; anything else becomes its own moment, so a long noisy spell can't swallow a quieter goal. Each clip runs from *before* to *after* the moment (default 10 s / 6 s).
 
-**Fewer / more:** the search notes everything, then each moment is ranked against the rest of *that* match by crowd rise + 1.5 × seconds it lasts (up to 6 s) + 4 per different keyword. The slider (0–100) keeps a share of them, strongest first: all at 0, about the top fifth at 50, the top 3% at 100. Moments are labelled *Big cheer* (top 10%), *Cheer* (top 35%) or *Crowd noise*. **At most** caps the count.
+**Fewer / more:** the search notes everything, then each moment is ranked against the rest of *that* match by crowd rise + 1.5 × seconds it lasts (up to 6 s) + 4 per different keyword. The slider (0–100) keeps a share of them, strongest first: all at 0, about the top fifth at 50, the top 3% at 100. Moments are labelled *Big cheer* (top 10%), *Cheer* (top 35%) or *Crowd noise*. **At most** caps the count. Moments you've labelled or added by hand always stay in the list.
 
 **Reel sound:** *Reduce* removes the deepest rumble (high-pass at 90 Hz). It then squashes the low band (below 250 Hz) only when a gust hits, so normal low sounds like a ball being kicked survive, and lightly removes steady breeze. *Strong* does the same harder (150 Hz / 400 Hz).
 

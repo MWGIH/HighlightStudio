@@ -1167,6 +1167,9 @@ class App:
         n = 0 if self.max_n.get() == "No limit" else int(self.max_n.get())
         pool = [c for c in self.candidates if not c.get("removed")]
         picked = pick_moments(pool, self.sens.get(), n)
+        # moments you've labelled stay, whatever the slider or limit says
+        chosen = {id(m) for m in picked}
+        picked += [m for m in pool if m.get("label", "").strip() and id(m) not in chosen]
         own = [m for m in self.moments if m.get("manual") or m.get("found") == "Added by you"]
         keep_sel = {id(m) for m in self.selected()}
         self.moments = picked + own

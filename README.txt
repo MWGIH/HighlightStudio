@@ -70,8 +70,8 @@ Moments: more/fewer  Changes the list instantly after a search - no need to
                     Cheer (top 35%) or Crowd noise.
 At most             Keep only the strongest 10, 15, 20... moments. Handy
                     when you want a reel of a set length.
-                    Moments you removed stay removed and ones you added
-                    stay, whatever you do with these two.
+                    Moments you removed stay removed; ones you added or
+                    labelled stay, whatever you do with these two.
 Ignore wind noise   On by default. Ignores gusts of wind on the microphone
                     (low rumble) and filters it out before listening for
                     keywords. The box at the bottom says how many it ignored.
