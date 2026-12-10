@@ -52,6 +52,13 @@ MY_KEYWORDS_HEADER = """\
 
 """
 SETTINGS_FILE = os.path.join(APP_DIR, "settings.json")
+UPDATE_REPO, UPDATE_BRANCH = "MWGIH/HighlightStudio", "main"
+VERSION_FILE = os.path.join(APP_DIR, "installed_version.txt")   # commit this copy came from
+TOKEN_FILE = os.path.join(APP_DIR, "github_token.txt")          # only for a private repo
+BACKUP_DIR = os.path.join(APP_DIR, "previous_version")          # last version, in case
+# never replaced by an update: your settings, keywords, saved highlights and sign-in
+KEEP_ON_UPDATE = {"my_keywords.txt", "settings.json", "python_path.txt", "keywords.txt",
+                  "keywords_old_backup.txt", "installed_version.txt", "github_token.txt"}
 NO_WINDOW = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
 VIDEO_TYPES = [("Video files", "*.mp4 *.mov *.mkv *.webm *.avi *.m4v *.MP4 *.MOV *.MKV *.WEBM"),
                ("All files", "*.*")]
@@ -67,6 +74,7 @@ SPEECH_MODELS = {"Fast": "base.en", "Accurate": "small.en"}
 DEFAULTS = {"before": 10, "after": 6, "strictness": 40, "use_crowd": True,
             "use_keywords": True, "model": "Accurate", "gpu": True, "labels": True,
             "wind_filter": True, "reel_wind": "Reduce", "max_moments": "No limit",
+            "auto_update_check": True, "last_update_check": 0,
             "last_dir": os.path.expanduser("~")}
 
 
@@ -202,6 +210,102 @@ def add_cuda_dlls():
             if os.path.isdir(b):
                 os.add_dll_directory(b)
                 os.environ["PATH"] = b + os.pathsep + os.environ.get("PATH", "")
+
+
+# ======================================================================= updates
+def open_in_default_app(path):
+    if os.name == "nt":
+        os.startfile(path)
+    elif sys.platform == "darwin":
+        subprocess.Popen(["open", path])
+    else:
+        subprocess.Popen(["xdg-open", path])
+
+
+class UpdateError(Exception):
+    pass
+
+
+class NeedToken(UpdateError):
+    pass
+
+
+def read_text(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return f.read().strip()
+    except OSError:
+        return ""
+
+
+def github(path, token, raw=False):
+    """Call the GitHub API. raw=True returns bytes (for the download)."""
+    import urllib.error
+    import urllib.request
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{UPDATE_REPO}/{path}",
+        headers={"Accept": "application/vnd.github+json", "User-Agent": "HighlightStudio-updater",
+                 **({"Authorization": f"Bearer {token}"} if token else {})})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            data = r.read()
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403, 404):
+            raise NeedToken("token rejected" if token else "private repository")
+        raise UpdateError(f"GitHub answered {e.code}")
+    except (urllib.error.URLError, OSError) as e:
+        raise UpdateError(f"Couldn't reach GitHub ({getattr(e, 'reason', e)})")
+    return data if raw else json.loads(data.decode("utf-8"))
+
+
+def check_for_update(token):
+    """-> dict(latest sha, installed sha, what's new lines, setup_changed) or raises."""
+    head = github(f"commits/{UPDATE_BRANCH}", token)
+    latest, have = head["sha"], read_text(VERSION_FILE)
+    info = {"latest": latest, "installed": have, "new": [], "setup_changed": False,
+            "date": head["commit"]["committer"]["date"][:10]}
+    if have == latest:
+        return info
+    if have:
+        try:
+            cmp = github(f"compare/{have}...{latest}", token)
+            info["new"] = [c["commit"]["message"].splitlines()[0] for c in cmp["commits"]][::-1]
+            info["setup_changed"] = any(f["filename"] == "Setup.bat" for f in cmp.get("files", []))
+        except UpdateError:
+            pass
+    if not info["new"]:
+        info["new"] = [head["commit"]["message"].splitlines()[0]]
+    return info
+
+
+def install_update(sha, token):
+    """Download that version and copy it over the app, keeping your own files.
+    The files it replaces are kept in previous_version/ first."""
+    import io
+    import zipfile
+    data = github(f"zipball/{sha}", token, raw=True)
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        names = [n for n in z.namelist() if not n.endswith("/")]
+        top = names[0].split("/")[0] + "/"
+        files = {n[len(top):]: n for n in names if n.startswith(top) and n[len(top):]}
+        if "highlight_studio.py" not in files:
+            raise UpdateError("The download doesn't look like Highlight Studio.")
+        shutil.rmtree(BACKUP_DIR, ignore_errors=True)
+        for rel, name in files.items():
+            if os.path.basename(rel) in KEEP_ON_UPDATE or rel.endswith("_highlights.json"):
+                continue
+            dest = os.path.join(APP_DIR, *rel.split("/"))
+            if os.path.exists(dest):
+                back = os.path.join(BACKUP_DIR, *rel.split("/"))
+                os.makedirs(os.path.dirname(back), exist_ok=True)
+                shutil.copy2(dest, back)
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            tmp = dest + ".new"
+            with z.open(name) as src, open(tmp, "wb") as out:
+                shutil.copyfileobj(src, out)
+            os.replace(tmp, dest)
+    with open(VERSION_FILE, "w", encoding="utf-8") as f:
+        f.write(sha)
 
 
 # ======================================================================= analysis
@@ -791,6 +895,10 @@ class App:
         root.geometry("1180x860")
         root.minsize(1040, 700)
         self._build_ui()
+        # look for a new version once a day, quietly (the button changes if there is one)
+        if (self.settings.get("auto_update_check", True)
+                and time.time() - self.settings.get("last_update_check", 0) > 20 * 3600):
+            self.root.after(2000, self.check_updates)
         root.protocol("WM_DELETE_WINDOW", self.on_close)
         root.after(100, self.poll)
         moved = migrate_old_keywords()
@@ -804,6 +912,16 @@ class App:
     def _build_ui(self):
         pad = {"padx": 10, "pady": 6}
         s = self.settings
+
+        top = ttk.Frame(self.root)
+        top.pack(fill="x", padx=10, pady=(6, 0))
+        self.update_btn = ttk.Button(top, text="Check for updates",
+                                     command=lambda: self.check_updates(quiet=False))
+        self.update_btn.pack(side="right")
+        have = read_text(VERSION_FILE)
+        self.version_var = tk.StringVar(value=f"Version {have[:7]}" if have else "")
+        ttk.Label(top, textvariable=self.version_var, foreground="#777777").pack(
+            side="right", padx=8)
 
         f1 = ttk.LabelFrame(self.root, text="1. Match recordings (in order)")
         f1.pack(fill="x", **pad)
@@ -1166,28 +1284,57 @@ class App:
                           "mark": m["time"] - start})
 
     def preview(self):
-        """Open the selected clip full size in a separate ffplay window."""
+        """Full size: pauses the small player, cuts the clip exactly (with the reel's wind
+        setting) and opens it in your normal video player, which has its own seek bar."""
         sel = self.selected()
         if not sel:
             messagebox.showinfo("Preview", "Select a moment in the list first.")
-            return
-        ffplay = shutil.which("ffplay")
-        if not ffplay:
-            messagebox.showerror("Preview", "ffplay (part of FFmpeg) wasn't found.")
             return
         try:
             match = self.get_match()
         except EngineError as e:
             messagebox.showerror("Preview", str(e))
             return
+        self.player.stop()
         m = sel[0]
-        start = max(0.0, m["time"] - self.before.get())
-        src, local, _ = match.locate(start)
-        subprocess.Popen([ffplay, "-hide_banner", "-loglevel", "error", "-autoexit",
-                          "-window_title", f"Preview {fmt(m['time'])}  (Esc to close)",
-                          "-x", "960", "-y", "540", "-ss", f"{local:.2f}",
-                          "-t", str(self.before.get() + self.after.get()), src],
-                         creationflags=NO_WINDOW)
+        try:
+            before, after = int(self.before.get()), int(self.after.get())
+        except (tk.TclError, ValueError):
+            before, after = 10, 6
+        start = max(0.0, m["time"] - before)
+        src, local, file_end = match.locate(start)
+        dur = min(m["time"] + after, file_end, match.total) - start
+        if dur < 0.5:
+            messagebox.showinfo("Preview", "This moment is past the end of the recording.")
+            return
+        af = REEL_WIND_FILTERS.get(self.reel_wind.get())
+        gpu = self.gpu.get()
+        self.status.set(f"Opening {fmt(m['time'])} full size ...")
+
+        def work():
+            tmpdir = os.path.join(tempfile.gettempdir(), "highlight_studio_preview")
+            os.makedirs(tmpdir, exist_ok=True)
+            for old in os.listdir(tmpdir):          # tidy up earlier previews
+                try:
+                    os.remove(os.path.join(tmpdir, old))
+                except OSError:
+                    pass                             # still open in a player - fine
+            out = os.path.join(tmpdir, f"moment_{fmt(m['time']).replace(':', '-')}_"
+                                       f"{int(time.time())}.mp4")
+            venc = (["-c:v", "h264_nvenc", "-preset", "p4", "-cq", "23"]
+                    if gpu and gpu_encoder_works() else
+                    ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21"])
+            try:
+                run([need_tool("ffmpeg"), "-y", "-hide_banner", "-loglevel", "error",
+                     "-ss", f"{local:.3f}", "-i", src, "-t", f"{dur:.3f}",
+                     *venc, "-pix_fmt", "yuv420p", *(["-af", af] if af else []),
+                     "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out])
+            except (EngineError, OSError) as e:
+                self.q.put(("status", f"Couldn't open full size: {str(e).splitlines()[0]}"))
+                return
+            self.q.put(("open_file", out))
+            self.q.put(("status", f"Opened {fmt(m['time'])} in your video player."))
+        threading.Thread(target=work, daemon=True).start()
 
     def edit_keywords(self):
         """Opens YOUR keyword file - the built-in list stays untouched."""
@@ -1357,6 +1504,19 @@ class App:
                     self.log(msg[1])
                 elif kind == "progress":
                     self.prog.configure(maximum=max(msg[2], 1), value=msg[1])
+                elif kind == "open_file":
+                    open_in_default_app(msg[1])
+                elif kind == "update_info":
+                    self.on_update_info(msg[1], msg[2])
+                elif kind == "update_token":
+                    self.on_update_token(*msg[1:])
+                elif kind == "update_done":
+                    self.on_update_done(msg[1])
+                elif kind == "update_fail":
+                    self.checking = False
+                    self.update_btn.configure(text="Check for updates", state="normal")
+                    if not msg[2]:
+                        messagebox.showerror("Update", f"Couldn't update: {msg[1]}")
                 elif kind == "candidates":
                     self.prog.configure(value=self.prog["maximum"])
                     self.candidates = msg[1]
@@ -1449,6 +1609,113 @@ class App:
                 json.dump(s, f, indent=1)
         except OSError:
             pass
+
+    # ------------------------------------------------------------------ updates
+    def check_updates(self, quiet=True, new_token=False):
+        """Ask GitHub for a newer version (in the background). quiet = on start-up: only
+        speak up when there is one."""
+        if getattr(self, "checking", False):
+            return
+        self.checking = True
+        if not quiet:
+            self.update_btn.configure(text="Checking...", state="disabled")
+        token = read_text(TOKEN_FILE)
+
+        def work():
+            try:
+                self.q.put(("update_info", check_for_update(token), quiet))
+            except NeedToken as e:
+                self.q.put(("update_token", str(e), quiet, new_token))
+            except UpdateError as e:
+                self.q.put(("update_fail", str(e), quiet))
+        threading.Thread(target=work, daemon=True).start()
+
+    def on_update_info(self, info, quiet):
+        self.checking = False
+        self.update_btn.configure(state="normal")
+        self.settings["last_update_check"] = time.time()
+        if info["installed"] == info["latest"]:
+            self.update_btn.configure(text="Check for updates")
+            if not quiet:
+                messagebox.showinfo("Updates", "You have the latest version.")
+            return
+        self.update_btn.configure(text="\u2b07 Update available")
+        self.log("Update available: " + "; ".join(info["new"][:3]))
+        if quiet:
+            return                              # the button says so; don't interrupt
+        news = "\n".join(f"\u2022 {n}" for n in info["new"][:8])
+        intro = ("A newer version is available:" if info["installed"] else
+                 "Install the latest version from GitHub? (This copy's version isn't "
+                 "recorded yet, so it may already be up to date.)")
+        if not messagebox.askyesno("Update Highlight Studio", f"{intro}\n\n{news}\n\n"
+                                   "Your keywords, settings and saved highlights are kept. "
+                                   "Install it and restart?"):
+            return
+        if self.busy:
+            messagebox.showinfo("Update", "Wait for the current job to finish, then try again.")
+            return
+        self.update_btn.configure(text="Updating...", state="disabled")
+        token = read_text(TOKEN_FILE)
+
+        def work():
+            try:
+                install_update(info["latest"], token)
+                self.q.put(("update_done", info["setup_changed"]))
+            except (UpdateError, OSError, ValueError) as e:
+                self.q.put(("update_fail", str(e), False))
+        threading.Thread(target=work, daemon=True).start()
+
+    def on_update_token(self, why, quiet, new_token=False):
+        self.checking = False
+        self.update_btn.configure(text="Check for updates", state="normal")
+        if quiet:
+            return
+        if new_token:                             # the token just pasted didn't work
+            messagebox.showerror(
+                "Updates", "GitHub didn't accept that token. Check it gives the "
+                "HighlightStudio repository 'Contents: Read-only' access and hasn't expired, "
+                "then click Check for updates to paste a new one.")
+            return
+        had = bool(read_text(TOKEN_FILE))
+        if not messagebox.askyesno(
+                "Updates - GitHub access",
+                ("Your saved GitHub token didn't work (it may have expired).\n\n" if had else
+                 "The Highlight Studio repository on GitHub is private, so the app needs "
+                 "permission to download it.\n\n") +
+                "Create a read-only token on GitHub:\n"
+                "  1. Repository access: Only select repositories > HighlightStudio\n"
+                "  2. Permissions: Contents > Read-only\n"
+                "  3. Generate, and copy the token\n\n"
+                "Open that GitHub page now? (If you make the repository public instead, "
+                "no token is needed.)"):
+            return
+        import webbrowser
+        webbrowser.open("https://github.com/settings/personal-access-tokens/new")
+        tok = simpledialog.askstring("GitHub token", "Paste the token here. It's saved only on "
+                                     "this PC (github_token.txt in the app folder).",
+                                     parent=self.root, show="*")
+        if tok and tok.strip():
+            with open(TOKEN_FILE, "w", encoding="utf-8") as f:
+                f.write(tok.strip())
+            self.check_updates(quiet=False, new_token=True)
+
+    def on_update_done(self, setup_changed):
+        self.version_var.set(f"Version {read_text(VERSION_FILE)[:7]}")
+        msg = "Updated. Highlight Studio will now restart."
+        if setup_changed:
+            msg += ("\n\nThis update changed Setup.bat - run Setup.bat once after the restart "
+                    "to install anything new.")
+        messagebox.showinfo("Update", msg)
+        self.save_settings()
+        self.save_session()
+        self.player.stop()
+        exe = sys.executable
+        if os.name == "nt" and os.path.basename(exe).lower() == "python.exe":
+            w = os.path.join(os.path.dirname(exe), "pythonw.exe")
+            exe = w if os.path.exists(w) else exe
+        subprocess.Popen([exe, os.path.join(APP_DIR, "highlight_studio.py")], cwd=APP_DIR,
+                         creationflags=NO_WINDOW)
+        self.root.destroy()
 
     def on_close(self):
         if self.busy and not messagebox.askyesno("Quit", "Still working - quit anyway?"):

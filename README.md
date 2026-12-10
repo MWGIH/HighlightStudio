@@ -11,7 +11,7 @@ Everything runs locally. Nothing is uploaded.
 - **Two ways of finding moments:** crowd-noise spikes, and spoken keywords detected by speech recognition ([faster-whisper](https://github.com/SYSTRAN/faster-whisper)) running on your PC.
 - **Wind filter:** gusts on the phone microphone are recognised by their low rumble and ignored. The rumble is also stripped out before listening for keywords.
 - **Wind removed from the reel's sound:** choose *Reduce* (default) to cut wind rumble by about 17 dB with voices unchanged, *Strong* to cut about 25 dB, or *Keep*. The player previews with the same setting.
-- **Built-in player:** click a moment to play its clip with sound. Click the timeline to jump. An orange mark shows where the moment happens.
+- **Built-in player:** click a moment to play its clip with sound. Click the timeline to jump. An orange mark shows where the moment happens. **Full size** opens the clip in your usual video player.
 - **Your own keywords** go in `my_keywords.txt`. Add player names, chants or anything people shout. Turn off a built-in word with `-word`. Updates never touch this file.
 - **Fewer / more slider and "At most" limit** change the list instantly after one search, from every little shout to just the goals, judged against each match so quiet camera audio works too.
 - **Review tools:** tick or untick moments, label them (labels appear on screen in the reel), nudge a moment 2 s earlier or later, or add moments it missed.
@@ -26,6 +26,12 @@ Everything runs locally. Nothing is uploaded.
 3. Double-click **`Highlight Studio.bat`** to start.
 
 If speech recognition ever goes missing, the app offers to install it for you.
+
+## Updates
+
+Click **Check for updates** (top right). The app also checks quietly once a day, and the button changes to **⬇ Update available** when there's something new. Updating downloads the latest version from this repository, keeps your `my_keywords.txt`, settings and saved highlights, keeps the replaced files in `previous_version\`, and restarts. If an update changes `Setup.bat`, it tells you to run it once.
+
+While the repository is private, the first check asks for a GitHub token (it opens the page): *Repository access → Only select repositories → HighlightStudio*, *Permissions → Contents → Read-only*. It's saved only on your PC, in `github_token.txt`. A public repository needs no token.
 
 ## Using it
 

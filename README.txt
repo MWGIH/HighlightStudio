@@ -47,6 +47,17 @@ overwrite it. The built-in list is in default_keywords.txt - updates replace
 that one, so don't edit it. To switch off a built-in word, add it to
 my_keywords.txt with a minus in front, e.g.  -nice
 
+UPDATES
+-------
+Click "Check for updates" (top right). The app also checks quietly once a
+day; the button changes to "Update available" when there is something new.
+Updating keeps your my_keywords.txt, settings and saved highlights, keeps
+the replaced files in previous_version\ and restarts the app.
+While the GitHub repository is private, the first check asks for a token:
+  Repository access: Only select repositories > HighlightStudio
+  Permissions: Contents > Read-only
+It is saved only on your PC (github_token.txt).
+
 SETTINGS
 --------
 Moments: more/fewer  Changes the list instantly after a search - no need to

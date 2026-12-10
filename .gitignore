@@ -18,3 +18,8 @@ __pycache__/
 voice.txt
 rumble.txt
 *.wav
+
+# Updates
+installed_version.txt
+github_token.txt
+previous_version/
